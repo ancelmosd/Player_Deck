@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#11131c;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-container": "#e1037d", "on-surface": "#e1e1ef", "surface-container-lowest": "#0c0e17", "background": "#11131c", "on-secondary-fixed": "#3e001e", "primary-fixed": "#9cf0ff", "surface-dim": "#11131c", "tertiary-fixed-dim": "#00e55b", "inverse-primary": "#006875", "secondary": "#ffb0c9", "surface-container-high": "#282933", "on-background": "#e1e1ef", "on-surface-variant": "#bac9cc", "tertiary": "#b2ffb3", "surface": "#11131c", "inverse-on-surface": "#2e303a", "on-error-container": "#ffdad6", "primary-container": "#00e5ff", "on-secondary-container": "#fffbff", "secondary-fixed": "#ffd9e3", "on-tertiary-container": "#006724", "surface-variant": "#32343e", "error": "#ffb4ab", "on-tertiary": "#003911", "on-error": "#690005", "secondary-fixed-dim": "#ffb0c9", "outline-variant": "#3b494c", "on-primary": "#00363d", "error-container": "#93000a", "surface-bright": "#373943", "primary-fixed-dim": "#00daf3", "surface-tint": "#00daf3", "surface-container": "#1d1f29", "on-primary-container": "#00626e", "on-secondary-fixed-variant": "#8e004c", "inverse-surface": "#e1e1ef", "on-tertiary-fixed": "#002107", "on-primary-fixed-variant": "#004f58", "on-primary-fixed": "#001f24", "outline": "#849396", "surface-container-highest": "#32343e", "on-tertiary-fixed-variant": "#00531b", "primary": "#c3f5ff", "surface-container-low": "#191b24", "on-secondary": "#640034", "tertiary-container": "#00f05f", "tertiary-fixed": "#6bff83" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "gutter": "0.5rem", "margin": "0.75rem", "space-lg": "1rem", "space-xl": "1.5rem", "space-xs": "0.25rem", "space-md": "0.75rem", "margin-mobile": "0.5rem", "gutter-deck": "0.75rem", "space-sm": "0.375rem" }, "fontFamily": { "label-xs": ["JetBrains Mono"], "label-md": ["JetBrains Mono"], "headline-sm": ["Space Grotesk"], "headline-lg-mobile": ["Space Grotesk"], "body-sm": ["Hanken Grotesk"], "body-md": ["Hanken Grotesk"], "headline-md": ["Space Grotesk"], "label-sm": ["JetBrains Mono"], "label-lg": ["JetBrains Mono"], "body-lg": ["Hanken Grotesk"], "headline-lg": ["Space Grotesk"] }, "fontSize": { "label-xs": ["9px", { "lineHeight": "12px", "letterSpacing": "0.08em", "fontWeight": "600" }], "label-md": ["14px", { "lineHeight": "18px", "letterSpacing": "0.04em", "fontWeight": "600" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "headline-lg-mobile": ["26px", { "lineHeight": "32px", "fontWeight": "700" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "500" }], "label-lg": ["20px", { "lineHeight": "24px", "letterSpacing": "0.02em", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "22px", "fontWeight": "500" }], "headline-lg": ["32px", { "lineHeight": "38px", "fontWeight": "700" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+#lib-side,#lib-main{display:contents}
+:root{--sw:clamp(260px,32vw,340px);--hh:4rem}
+@media (min-width:640px){
+  main{padding-bottom:0!important;padding-top:var(--hh)!important}
+  nav{display:none!important}
+  #v-lib:not(.hidden){display:grid!important;grid-template-columns:var(--sw) 1fr;height:calc(100dvh - var(--hh))}
+  #lib-side{display:flex;flex-direction:column;overflow-y:auto;min-height:0;border-right:1px solid rgba(255,255,255,.07)}
+  #lib-main{display:flex;flex-direction:column;min-height:0}
+  #tracks{overflow-y:auto;flex:1 1 0;min-height:0}
+  #ftree{max-height:none!important;overflow:visible!important}
+  #mini{bottom:0!important;left:var(--sw)!important;width:calc(100% - var(--sw))!important}
+  body.has-mini #lib-main{padding-bottom:9.5rem}
+  #v-conn.flex{max-width:520px;margin:0 auto;height:calc(100dvh - var(--hh));overflow-y:auto;padding-bottom:10rem}
+}
+@media (min-width:640px) and (max-height:520px){
+  :root{--hh:2.75rem}
+  header>div{height:2.75rem!important}
+  header span.font-label-xs{display:none}
+  #conn-label{font-size:12px}
+  #btn-conn{padding:.25rem .625rem!important}
+  /* mini player em uma única linha */
+  #mini{padding:0!important}
+  #mini>div{flex-direction:row!important;align-items:center!important;gap:.5rem!important;padding:.25rem .5rem!important;border-radius:0!important}
+  #mini>div>div:first-child{flex:1 1 0;min-width:0}
+  #mini>div>input{flex:1 1 0;min-width:60px}
+  #mini>div>div:last-child{flex:0 0 auto}
+  #mini #m-vol{flex:0 0 70px!important;width:70px}
+  #mini button{width:2.25rem!important;height:2.25rem!important}
+  #m-sub{display:none}
+  body.has-mini #lib-main{padding-bottom:3.5rem}
+  /* busca e título compactos */
+  #lib-main>section{padding-top:.125rem!important;padding-bottom:.25rem!important}
+  #q{height:2.25rem!important}
+  #q+span{top:.5rem!important}
+  #q-clear{top:.5rem!important}
+  /* cartões de faixa em uma linha */
+  #tracks{gap:.25rem!important;padding-bottom:.5rem!important}
+  #tracks article{padding:.25rem .5rem!important}
+  #tracks article>div{flex-direction:row!important;align-items:center!important;gap:.5rem!important}
+  #tracks article>div>div:first-child{flex:1 1 0;min-width:0}
+  #tracks article .w-11{width:2rem;height:2rem}
+  #tracks article>div>div:last-child{display:flex!important;gap:.25rem}
+  #tracks article button{font-size:0!important;padding:.5rem!important;line-height:1}
+  #tracks article button .material-symbols-outlined{font-size:20px!important}
+  /* sidebar compacta */
+  #lib-side>section{padding-top:.25rem!important;padding-bottom:.25rem!important}
+}
+</style></head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen selection:bg-primary-container selection:text-on-primary-container">
+<audio id="au" preload="auto"></audio>
+
+<header class="fixed top-0 w-full z-40 bg-surface-container-lowest/90 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.4)]">
+  <div class="h-16 px-margin flex items-center justify-between gap-space-sm">
+    <div class="flex flex-col">
+      <div class="flex items-center gap-space-xs">
+        <span class="font-headline-sm text-headline-sm uppercase tracking-wider">DualDeck</span>
+        <span class="px-space-xs py-0.5 rounded bg-secondary-container/20 text-secondary font-label-xs text-label-xs font-bold">PRO</span>
+      </div>
+      <span class="font-label-xs text-label-xs text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[11px] text-primary">folder_open</span><span id="role-label">Pastas E Faixas</span></span>
+    </div>
+    <button id="btn-conn" class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container-low active:scale-95 transition-transform">
+      <span id="conn-dot" class="w-2.5 h-2.5 rounded-full bg-outline"></span>
+      <span id="conn-label" class="font-label-sm text-label-sm uppercase">Offline</span>
+    </button>
+  </div>
+</header>
+
+<div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 -translate-y-2 flex items-center gap-space-xs px-space-md py-space-xs rounded-full shadow-2xl backdrop-blur-xl bg-surface-container-highest text-on-surface">
+  <span class="material-symbols-outlined text-[16px]" id="toast-icon">check_circle</span>
+  <span class="font-label-sm text-label-sm" id="toast-text"></span>
+</div>
+
+<main class="flex flex-col w-full pt-16 pb-44 bg-surface">
+
+<!-- ============ BIBLIOTECA ============ -->
+<div id="v-lib" class="flex flex-col w-full">
+<aside id="lib-side">
+  <section class="px-margin pt-space-xs pb-space-sm bg-surface-container-lowest">
+    <div class="p-space-md rounded-xl bg-surface-container-low shadow-sm flex flex-col gap-space-sm">
+      <div class="flex items-center justify-between gap-space-xs">
+        <div class="flex items-center gap-space-xs min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center flex-shrink-0 text-primary-fixed-dim"><span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1;">folder_special</span></div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider">PASTA RAIZ</span>
+            <span id="root-name" class="font-label-md text-label-md text-primary font-bold truncate">—</span>
+          </div>
+        </div>
+        <button id="btn-root" class="flex-shrink-0 px-space-sm py-1.5 rounded-lg bg-surface-container-high active:scale-95 transition-all flex items-center gap-1">
+          <span class="material-symbols-outlined text-[15px] text-primary">swap_horiz</span><span class="font-label-xs text-label-xs uppercase">Alterar</span>
+        </button>
+      </div>
+      <div class="flex items-center gap-3 bg-surface-container/40 p-2 rounded-lg">
+        <span class="font-label-xs text-label-xs text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[13px] text-tertiary-fixed-dim">audiotrack</span><strong id="n-tracks" class="text-on-surface">0</strong> Músicas</span>
+        <span class="font-label-xs text-label-xs text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[13px] text-secondary">folder_copy</span><strong id="n-folders" class="text-on-surface">0</strong> Subpastas</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-margin py-space-xs">
+    <div class="p-space-sm rounded-xl bg-surface-container flex items-center justify-between gap-space-sm shadow-inner">
+      <div class="flex items-center gap-space-xs min-w-0">
+        <div class="w-7 h-7 rounded-full bg-secondary-container/20 text-secondary flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-[16px]">autorenew</span></div>
+        <div class="flex flex-col min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="font-headline-sm text-label-sm font-bold">Auto-Skip Pastas</span>
+            <span id="skip-badge" class="px-1.5 rounded bg-primary-container/20 text-primary-container font-label-xs text-label-xs font-semibold">ATIVO</span>
+          </div>
+          <span id="skip-text" class="font-body-sm text-body-sm text-on-surface-variant truncate"></span>
+        </div>
+      </div>
+      <button id="btn-rules" class="px-2.5 py-1 rounded bg-surface-container-high font-label-xs text-label-xs uppercase tracking-wider flex items-center gap-1 active:scale-95 flex-shrink-0"><span class="material-symbols-outlined text-[14px]">tune</span>Regras</button>
+    </div>
+  </section>
+
+  <section class="w-full pt-space-xs pb-space-sm">
+    <div class="px-margin flex items-center justify-between mb-1.5">
+      <span class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">alt_route</span>Subpastas</span>
+      <span id="phase" class="font-label-xs text-label-xs text-primary font-bold"></span>
+    </div>
+    <div id="ftree" class="px-margin flex flex-col gap-1 max-h-72 overflow-y-auto"></div>
+  </section>
+
+  </aside>
+<div id="lib-main">
+  <section class="px-margin pb-space-sm">
+    <div class="relative w-full">
+      <input id="q" type="text" placeholder="Buscar título, artista ou pasta..." class="w-full h-11 pl-10 pr-10 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:bg-surface-container"/>
+      <span class="material-symbols-outlined absolute left-3 top-3 text-[18px] text-outline">search</span>
+      <button id="q-clear" class="hidden absolute right-3 top-3 text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">close</span></button>
+    </div>
+  </section>
+
+  <section class="px-margin pt-1 pb-space-xs flex items-center justify-between gap-2">
+    <span id="list-title" class="font-headline-sm text-headline-sm uppercase truncate"></span>
+    <span id="list-count" class="px-2 py-0.5 rounded-full bg-surface-container-high font-label-xs text-label-xs text-on-surface-variant flex-shrink-0"></span>
+  </section>
+
+  <section id="tracks" class="px-margin flex flex-col gap-space-xs pb-space-xl"></section>
+</div>
+</div>
+
+<!-- ============ CONEXÃO ============ -->
+<div id="v-conn" class="hidden flex-col w-full px-margin pt-space-md gap-space-md">
+  <div id="c-player" class="hidden p-space-md rounded-xl bg-surface-container-low flex-col gap-space-sm">
+    <span class="font-label-xs text-label-xs text-on-surface-variant uppercase">Código para o controle</span>
+    <div id="code" class="font-label-lg text-[44px] leading-none tracking-[0.2em] text-primary-container text-center py-2">····</div>
+    <div id="pst" class="font-body-sm text-body-sm text-on-surface-variant text-center">Iniciando...</div>
+    <button id="btn-root2" class="w-full py-3 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-bold active:scale-95">Escolher pasta de músicas</button>
+  </div>
+  <div id="c-remote" class="hidden p-space-md rounded-xl bg-surface-container-low flex-col gap-space-sm">
+    <span class="font-label-xs text-label-xs text-on-surface-variant uppercase">Código do Player</span>
+    <input id="rcode" type="text" inputmode="numeric" maxlength="4" placeholder="0000" class="w-full py-3 rounded-lg bg-surface-container text-center text-[32px] tracking-[0.3em] text-on-surface focus:outline-none"/>
+    <button id="btn-connect" class="w-full py-3 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-bold active:scale-95">Conectar</button>
+    <div id="rst" class="font-body-sm text-body-sm text-on-surface-variant text-center"></div>
+  </div>
+  <p class="font-body-sm text-body-sm text-on-surface-variant px-1">A internet só é usada para conectar os celulares. O áudio toca no Player; entre eles passam apenas comandos e nomes das faixas. Mantenha a tela do Player ligada.</p>
+</div>
+
+</main>
+
+<!-- ============ MINI PLAYER ============ -->
+<div id="mini" class="hidden fixed bottom-16 w-full z-40 px-margin pb-1">
+  <div class="rounded-xl bg-surface-container-high shadow-2xl p-space-sm flex flex-col gap-1">
+    <div class="flex items-center gap-2 min-w-0">
+      <span class="material-symbols-outlined text-primary-container text-[20px]">graphic_eq</span>
+      <div class="min-w-0 flex-1">
+        <div id="m-title" class="font-label-md text-label-md font-bold truncate"></div>
+        <div id="m-sub" class="font-body-sm text-body-sm text-on-surface-variant truncate"></div>
+      </div>
+      <span id="m-time" class="font-label-xs text-label-xs text-on-surface-variant"></span>
+    </div>
+    <input id="m-seek" type="range" min="0" max="1000" value="0" class="w-full accent-primary-container"/>
+    <div class="flex items-center gap-2">
+      <button id="b-prev" class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center active:scale-95"><span class="material-symbols-outlined">skip_previous</span></button>
+      <button id="b-play" class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center active:scale-95"><span id="b-play-i" class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">play_arrow</span></button>
+      <button id="b-next" class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center active:scale-95"><span class="material-symbols-outlined">skip_next</span></button>
+      <span class="material-symbols-outlined text-[18px] text-on-surface-variant ml-1">volume_up</span>
+      <input id="m-vol" type="range" min="0" max="100" value="100" class="flex-1 accent-secondary"/>
+    </div>
+  </div>
+</div>
+
+<nav class="fixed bottom-0 w-full z-40 pb-safe bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_-1px_10px_rgba(0,0,0,0.6)]">
+  <div class="grid grid-cols-2 h-16 px-space-xs items-center gap-space-xs">
+    <button id="nav-lib" class="flex flex-col items-center justify-center h-12 rounded-lg transition-all active:scale-95"><span class="material-symbols-outlined text-[20px]">library_music</span><span class="font-label-xs text-label-xs uppercase mt-0.5">Pastas</span></button>
+    <button id="nav-conn" class="flex flex-col items-center justify-center h-12 rounded-lg transition-all active:scale-95"><span class="material-symbols-outlined text-[20px]">cast_connected</span><span class="font-label-xs text-label-xs uppercase mt-0.5">Conexão</span></button>
+  </div>
+</nav>
+
+<!-- ============ ESCOLHA DE PAPEL ============ -->
+<div id="role-ov" class="fixed inset-0 z-[60] bg-surface flex flex-col justify-center gap-space-md p-margin">
+  <h1 class="font-headline-md text-headline-md text-center">DualDeck <span class="text-secondary">PRO</span></h1>
+  <button id="r-player" class="w-full py-5 rounded-xl bg-primary-container text-on-primary-container font-label-md text-label-md font-bold active:scale-95">📱 Este celular TEM as músicas (Player)</button>
+  <button id="r-remote" class="w-full py-5 rounded-xl bg-surface-container-high text-on-surface font-label-md text-label-md font-bold active:scale-95">🎛️ Este celular é o CONTROLE</button>
+</div>
+
+<!-- ============ MODAL: REGRAS ============ -->
+<div id="rule-modal" class="fixed inset-0 z-50 bg-surface-container-lowest/80 backdrop-blur-md hidden flex-col justify-end p-margin pb-20">
+  <div class="w-full bg-surface-container rounded-2xl p-space-md shadow-2xl flex flex-col gap-space-md">
+    <h2 class="font-headline-sm text-headline-sm">Auto-Skip de Pastas</h2>
+    <label class="flex items-center justify-between"><span class="font-label-sm text-label-sm">Ativar auto-skip</span><input id="r-on" type="checkbox" class="accent-primary w-5 h-5"/></label>
+    <div>
+      <div class="flex justify-between font-label-sm text-label-sm"><span>Faixas por pasta</span><strong id="r-n-v" class="text-primary"></strong></div>
+      <input id="r-n" type="range" min="1" max="10" class="w-full accent-primary-container"/>
+    </div>
+    <label class="flex items-center justify-between"><span class="font-label-sm text-label-sm">Ordem cíclica das subpastas</span><input id="r-cyc" type="checkbox" class="accent-secondary w-5 h-5"/></label>
+    <div class="flex gap-space-xs">
+      <button id="r-cancel" class="w-1/3 py-2.5 rounded-lg bg-surface-container-high font-label-md text-label-md">Cancelar</button>
+      <button id="r-save" class="flex-1 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-bold">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL: RAIZ ============ -->
+<div id="root-modal" class="fixed inset-0 z-50 bg-surface-container-lowest/80 backdrop-blur-md hidden flex-col justify-end p-margin pb-20">
+  <div class="w-full bg-surface-container rounded-2xl p-space-md shadow-2xl flex flex-col gap-space-sm">
+    <h2 class="font-headline-sm text-headline-sm">Selecionar músicas</h2>
+    <label class="w-full py-3 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-bold text-center block active:scale-95">📁 Escolher pasta (com subpastas)
+      <input id="in-dir" type="file" webkitdirectory multiple class="hidden"/></label>
+    <label class="w-full py-3 rounded-lg bg-surface-container-high font-label-md text-label-md text-center block active:scale-95">🎵 Escolher arquivos soltos
+      <input id="in-files" type="file" accept="audio/*" multiple class="hidden"/></label>
+    <button id="root-cancel" class="w-full py-2.5 rounded-lg bg-surface-container-highest font-label-md text-label-md">Fechar</button>
+  </div>
+</div>
+
+<!-- ============ MODAL: PASTA ============ -->
+<div id="fold-modal" class="fixed inset-0 z-50 bg-surface-container-lowest/80 backdrop-blur-md hidden flex-col justify-end p-margin pb-20">
+  <div class="w-full bg-surface-container rounded-2xl p-space-md shadow-2xl flex flex-col gap-space-sm">
+    <div class="flex items-center gap-space-xs min-w-0">
+      <span class="material-symbols-outlined text-primary" style="font-variation-settings:'FILL' 1;">folder</span>
+      <div class="min-w-0"><h2 id="fm-title" class="font-headline-sm text-headline-sm truncate"></h2><div id="fm-sub" class="font-body-sm text-body-sm text-on-surface-variant"></div></div>
+    </div>
+    <button id="fm-now" class="w-full py-3 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-bold flex items-center justify-center gap-2 active:scale-95"><span class="material-symbols-outlined text-[18px]">play_arrow</span>Tocar agora</button>
+    <button id="fm-queue" class="w-full py-3 rounded-lg bg-surface-container-high text-secondary font-label-md text-label-md font-bold flex items-center justify-center gap-2 active:scale-95"><span class="material-symbols-outlined text-[18px]">playlist_add</span>Colocar na fila</button>
+    <button id="fm-view" class="w-full py-3 rounded-lg bg-surface-container-high font-label-md text-label-md flex items-center justify-center gap-2 active:scale-95"><span class="material-symbols-outlined text-[18px]">list</span>Ver faixas</button>
+    <button id="fm-cancel" class="w-full py-2.5 rounded-lg bg-surface-container-highest font-label-md text-label-md">Cancelar</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=s=>{s=Math.floor(s||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const au=$('au');
+const PFX='dd-';
+let role=null, peer=null, conns=[], rc=null, code='';
+let lib={root:'',folders:[]}, files=[];
+let S={f:-1,i:-1,playing:false,cur:0,dur:0,vol:1};
+let rules={on:true,n:3,cyc:true};
+let viewF=0, played=0, queue=[], dragging=false, lastKey='';
+
+/* ---------- util UI ---------- */
+function toast(txt,icon='check_circle'){
+  $('toast-text').textContent=txt;$('toast-icon').textContent=icon;
+  $('toast').classList.remove('opacity-0','-translate-y-2');$('toast').classList.add('opacity-100','translate-y-0');
+  clearTimeout(toast.t);toast.t=setTimeout(()=>{$('toast').classList.add('opacity-0','-translate-y-2');$('toast').classList.remove('opacity-100','translate-y-0')},1800);
+}
+const show=(el,on)=>{el.classList.toggle('hidden',!on);el.classList.toggle('flex',on)};
+let curView='lib';
+function setView(v){
+  curView=v;
+  $('v-lib').classList.toggle('hidden',v!=='lib');
+  show($('v-conn'),v==='conn');
+  const on='text-primary-container bg-surface-container-high/80',off='text-on-surface-variant';
+  $('nav-lib').className=$('nav-lib').className.replace(/text-primary-container bg-surface-container-high\/80|text-on-surface-variant/g,'')+' '+(v==='lib'?on:off);
+  $('nav-conn').className=$('nav-conn').className.replace(/text-primary-container bg-surface-container-high\/80|text-on-surface-variant/g,'')+' '+(v==='conn'?on:off);
+}
+
+/* ---------- biblioteca ---------- */
+function parseName(n){n=n.replace(/\.[^.]+$/,'');const m=n.match(/^(.+?)\s+-\s+(.+)$/);return m?{a:m[1].trim(),t:m[2].trim()}:{a:'',t:n}}
+function buildLib(list){
+  const arr=[...list].filter(f=>/^audio\//.test(f.type)||/\.(mp3|m4a|aac|wav|flac|ogg|opus|wma)$/i.test(f.name));
+  if(!arr.length){toast('Nenhuma música encontrada','error');return}
+  const map=new Map();let root='Músicas';
+  for(const f of arr){
+    const p=(f.webkitRelativePath||'').split('/');
+    if(p.length>1)root=p[0];
+    const sub=p.length>2?p.slice(1,-1).join(' / '):'(raiz)';
+    if(!map.has(sub))map.set(sub,[]);map.get(sub).push(f);
+  }
+  const cmp=(a,b)=>a.localeCompare(b,'pt',{numeric:true});
+  files=[];lib={root,folders:[]};
+  [...map.keys()].sort(cmp).forEach(n=>{
+    const fs=map.get(n).sort((a,b)=>cmp(a.name,b.name));
+    files.push(fs);lib.folders.push({n,t:fs.map(f=>parseName(f.name))});
+  });
+  au.pause();S={f:-1,i:-1,playing:false,cur:0,dur:0,vol:au.volume};queue=[];played=0;viewF=0;
+  broadcast({t:'lib',lib});sync();
+  toast(arr.length+' músicas carregadas');
+}
+function renderAll(){
+  const nT=lib.folders.reduce((s,f)=>s+f.t.length,0);
+  $('root-name').textContent=lib.root||'Nenhuma pasta';
+  $('n-tracks').textContent=nT;$('n-folders').textContent=lib.folders.length;
+  $('skip-badge').textContent=rules.on?'ATIVO':'OFF';
+  $('skip-badge').className='px-1.5 rounded font-label-xs text-label-xs font-semibold '+(rules.on?'bg-primary-container/20 text-primary-container':'bg-surface-container-highest text-outline');
+  $('skip-text').textContent=rules.on?`Tocar ${rules.n} faixa${rules.n>1?'s':''} → saltar à prox. subpasta`:'Desligado: segue a pasta até o fim';
+  $('phase').textContent=lib.folders.length?`PASTA ${viewF+1} / ${lib.folders.length}`:'';
+  renderTree();renderTracks();renderMini();
+}
+let open=new Set(),nodes=new Map(),pend=null;
+function buildTree(){
+  const root={name:'',kids:new Map(),fs:[],path:''};
+  lib.folders.forEach((fo,f)=>{
+    const parts=fo.n==='(raiz)'?[]:fo.n.split(' / ');let n=root;
+    parts.forEach((p,k)=>{if(!n.kids.has(p))n.kids.set(p,{name:p,kids:new Map(),fs:[],path:parts.slice(0,k+1).join(' / ')});n=n.kids.get(p)});
+    n.fs.push(f);
+  });
+  return root;
+}
+const allFs=n=>[...n.fs,...[...n.kids.values()].flatMap(allFs)];
+const cnt=n=>allFs(n).reduce((s,f)=>s+lib.folders[f].t.length,0);
+function renderTree(){
+  nodes=new Map();const root=buildTree();let h='';
+  const row=(n,d,label)=>{
+    nodes.set(n.path,n);
+    const fs=allFs(n),pl=S.playing&&fs.includes(S.f),on=n.fs.includes(viewF),has=n.kids.size>0,op=open.has(n.path);
+    h+=`<div class="flex items-center gap-1 rounded-lg ${on?'bg-primary-container/20':'bg-surface-container-low'}" style="margin-left:${d*14}px">
+      ${has?`<button data-tog="${esc(n.path)}" class="w-9 h-10 flex items-center justify-center text-on-surface-variant flex-shrink-0"><span class="material-symbols-outlined text-[20px]">${op?'expand_more':'chevron_right'}</span></button>`:'<span class="w-9 flex-shrink-0"></span>'}
+      <button data-node="${esc(n.path)}" class="flex-1 min-w-0 h-10 pr-3 flex items-center gap-2 text-left">
+        <span class="material-symbols-outlined text-[18px] ${pl?'text-secondary':'text-primary-fixed-dim'}">${pl?'graphic_eq':(op?'folder_open':'folder')}</span>
+        <span class="font-label-sm text-label-sm truncate flex-1 ${on?'text-primary-container font-bold':'text-on-surface'}">${esc(label)}</span>
+        <span class="font-label-xs text-label-xs text-outline flex-shrink-0">${cnt(n)}</span>
+      </button></div>`;
+    if(has&&op)[...n.kids.values()].forEach(k=>row(k,d+1,k.name));
+  };
+  if(root.fs.length)row({name:'(raiz)',kids:new Map(),fs:root.fs,path:'(raiz)'},0,'(raiz)');
+  [...root.kids.values()].forEach(k=>row(k,0,k.name));
+  $('ftree').innerHTML=h;
+}
+function folderAct(mode){
+  const fs=allFs(pend);show($('fold-modal'),false);
+  act({t:'folder',fs,mode});
+  toast(mode==='now'?'Tocando pasta':'Pasta adicionada à fila',mode==='now'?'play_arrow':'playlist_add');
+}
+function card(f,i){
+  const t=lib.folders[f].t[i],a=S.f===f&&S.i===i;
+  return `<article class="relative rounded-xl p-space-sm bg-surface-container-low shadow-md overflow-hidden">
+  ${a?'<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary-container shadow-[0_0_12px_rgba(0,229,255,0.8)]"></div>':''}
+  <div class="flex flex-col gap-space-xs ${a?'pl-2':''}">
+    <div class="flex items-center gap-space-sm min-w-0">
+      <div class="w-11 h-11 rounded-lg bg-surface-container flex items-center justify-center flex-shrink-0 text-primary-container"><span class="material-symbols-outlined ${a&&S.playing?'animate-pulse':''}">${a&&S.playing?'graphic_eq':'music_note'}</span></div>
+      <div class="flex flex-col min-w-0">
+        ${a?'<span class="font-label-xs text-label-xs text-primary-container font-bold">EM REPRODUÇÃO</span>':''}
+        <h2 class="font-headline-sm text-label-md font-bold truncate">${esc(t.t)}</h2>
+        <p class="font-body-sm text-body-sm text-on-surface-variant truncate">${esc(t.a||lib.folders[f].n)}</p>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-space-xs">
+      <button data-a="play" data-f="${f}" data-i="${i}" class="py-2 rounded-lg bg-primary-container text-on-primary-container font-label-xs text-label-xs font-bold uppercase flex items-center justify-center gap-1 active:scale-95"><span class="material-symbols-outlined text-[14px]">play_arrow</span>Tocar agora</button>
+      <button data-a="queue" data-f="${f}" data-i="${i}" class="py-2 rounded-lg bg-surface-container-high text-secondary font-label-xs text-label-xs font-bold uppercase flex items-center justify-center gap-1 active:scale-95"><span class="material-symbols-outlined text-[14px]">playlist_add</span>Tocar depois</button>
+    </div>
+  </div></article>`;
+}
+function renderTracks(){
+  const q=$('q').value.toLowerCase().trim();let items=[];
+  if(q){lib.folders.forEach((fo,f)=>fo.t.forEach((t,i)=>{if((t.t+' '+t.a+' '+fo.n).toLowerCase().includes(q))items.push([f,i])}))}
+  else if(lib.folders[viewF])lib.folders[viewF].t.forEach((_,i)=>items.push([viewF,i]));
+  const total=items.length;items=items.slice(0,300);
+  $('list-title').textContent=q?'Resultados':(lib.folders[viewF]?lib.folders[viewF].n:'Faixas');
+  $('list-count').textContent=total+' Tracks';
+  $('tracks').innerHTML=items.length?items.map(([f,i])=>card(f,i)).join(''):
+    `<div class="p-space-xl text-center text-on-surface-variant font-body-sm">${lib.folders.length?'Nada encontrado.':(role==='remote'?'Conecte ao Player na aba Conexão.':'Toque em Alterar para escolher a pasta de músicas.')}</div>`;
+}
+function renderMini(){
+  const has=S.f>=0&&lib.folders[S.f];
+  $('mini').classList.toggle('hidden',!has);document.body.classList.toggle('has-mini',!!has);
+  if(!has)return;
+  const t=lib.folders[S.f].t[S.i]||{t:'',a:''};
+  $('m-title').textContent=t.t;$('m-sub').textContent=(t.a?t.a+' • ':'')+lib.folders[S.f].n;
+  $('m-time').textContent=fmt(S.cur)+' / '+fmt(S.dur);
+  if(!dragging)$('m-seek').value=S.dur?Math.round(S.cur/S.dur*1000):0;
+  $('b-play-i').textContent=S.playing?'pause':'play_arrow';
+  if(document.activeElement!==$('m-vol'))$('m-vol').value=Math.round(S.vol*100);
+}
+
+/* ---------- ações (Player executa; Controle envia) ---------- */
+function act(m){role==='remote'?send(m):exec(m)}
+function exec(m){
+  switch(m.t){
+    case 'play':played=0;playTrack(m.f,m.i);break;
+    case 'queue':queue.push({f:m.f,i:m.i});break;
+    case 'folder':{
+      const it=m.fs.flatMap(f=>(lib.folders[f]?lib.folders[f].t:[]).map((_,i)=>({f,i})));
+      if(!it.length)break;
+      if(m.mode==='now'){played=0;queue=it.slice(1);playTrack(it[0].f,it[0].i);viewF=it[0].f}
+      else queue.push(...it);
+      break}
+    case 'toggle':au.paused?au.play().catch(()=>{}):au.pause();break;
+    case 'next':advance(true);break;
+    case 'prev':if(au.currentTime>3)au.currentTime=0;else if(S.i>0)playTrack(S.f,S.i-1);else au.currentTime=0;break;
+    case 'seek':if(au.duration)au.currentTime=m.v*au.duration;break;
+    case 'vol':au.volume=m.v;break;
+    case 'rules':rules=m.r;break;
+  }
+  sync();
+}
+function playTrack(f,i){
+  const file=files[f]&&files[f][i];if(!file)return;
+  if(au._u)URL.revokeObjectURL(au._u);
+  au._u=URL.createObjectURL(file);au.src=au._u;
+  S.f=f;S.i=i;au.play().catch(()=>{});
+  if('mediaSession' in navigator){const t=lib.folders[f].t[i];navigator.mediaSession.metadata=new MediaMetadata({title:t.t,artist:t.a,album:lib.folders[f].n})}
+}
+function nextFolder(f){
+  let nf=f+1;
+  if(nf>=lib.folders.length){if(rules.cyc)nf=0;else return false}
+  playTrack(nf,0);viewF=nf;return true;
+}
+function advance(manual){
+  if(S.f<0)return;
+  if(queue.length){const q=queue.shift();playTrack(q.f,q.i);return}
+  if(!manual)played++;
+  if(rules.on&&played>=rules.n){played=0;if(nextFolder(S.f))return}
+  if(S.i+1<lib.folders[S.f].t.length){playTrack(S.f,S.i+1);return}
+  if(rules.on){played=0;nextFolder(S.f)}
+}
+au.addEventListener('ended',()=>{if(role==='player')advance(false)});
+['play','pause','loadedmetadata','volumechange'].forEach(e=>au.addEventListener(e,()=>{if(role==='player')sync()}));
+
+/* ---------- estado ---------- */
+function sync(){
+  if(role==='player'){S.playing=!au.paused&&!au.ended;S.cur=au.currentTime||0;S.dur=isFinite(au.duration)?au.duration:0;S.vol=au.volume}
+  const key=S.f+'|'+S.i+'|'+S.playing+'|'+viewF;
+  if(key!==lastKey){lastKey=key;renderAll()}else renderMini();
+  if(role==='player')broadcast({t:'st',S,rules,q:queue.length});
+}
+setInterval(()=>{if(role==='player'&&S.f>=0)sync()},600);
+
+/* ---------- conexão ---------- */
+function broadcast(m){conns.forEach(c=>c.open&&c.send(m))}
+function send(m){rc&&rc.open&&rc.send(m)}
+function setConn(){
+  let dot='bg-outline',txt='Offline';
+  if(role==='player'){txt=conns.length?conns.length+' ctrl':'Cód '+code;dot=conns.length?'bg-tertiary-container':'bg-secondary'}
+  if(role==='remote'){const ok=rc&&rc.open;txt=ok?'Conectado':'Offline';dot=ok?'bg-tertiary-container':'bg-outline'}
+  $('conn-label').textContent=txt;$('conn-dot').className='w-2.5 h-2.5 rounded-full '+dot;
+}
+function startPlayer(){
+  code=String(Math.floor(1000+Math.random()*9000));
+  $('code').textContent=code;setConn();
+  peer=new Peer(PFX+code);
+  peer.on('open',()=>{$('pst').textContent='Aguardando o controle...'});
+  peer.on('error',e=>{if(e.type==='unavailable-id'){startPlayer()}else $('pst').textContent='Erro: '+e.type});
+  peer.on('connection',c=>{
+    conns.push(c);
+    c.on('open',()=>{$('pst').textContent='✅ Controle conectado';setConn();c.send({t:'lib',lib});c.send({t:'st',S,rules,q:queue.length});toast('Controle conectado','cast_connected')});
+    c.on('data',exec);
+    c.on('close',()=>{conns=conns.filter(x=>x!==c);$('pst').textContent=conns.length?'✅ Controle conectado':'Controle desconectado';setConn()});
+  });
+  const wl=()=>navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{});
+  wl();document.addEventListener('visibilitychange',()=>{if(!document.hidden)wl()});
+  if('mediaSession' in navigator){
+    navigator.mediaSession.setActionHandler('nexttrack',()=>exec({t:'next'}));
+    navigator.mediaSession.setActionHandler('previoustrack',()=>exec({t:'prev'}));
+  }
+}
+function connect(){
+  const c=$('rcode').value.trim();if(c.length!==4)return;
+  $('rst').textContent='Conectando...';
+  if(peer)peer.destroy();
+  peer=new Peer();
+  peer.on('open',()=>{
+    rc=peer.connect(PFX+c,{reliable:true});
+    rc.on('open',()=>{$('rst').textContent='✅ Conectado';setConn();setView('lib')});
+    rc.on('data',m=>{
+      if(m.t==='lib'){lib=m.lib;viewF=Math.min(viewF,Math.max(0,lib.folders.length-1));lastKey='';renderAll()}
+      if(m.t==='st'){S=m.S;rules=m.rules;if(!rc._seen){rc._seen=1;if(S.f>=0)viewF=S.f}sync()}
+    });
+    rc.on('close',()=>{$('rst').textContent='Desconectado';setConn();setView('conn')});
+  });
+  peer.on('error',e=>{$('rst').textContent=e.type==='peer-unavailable'?'Código não encontrado. Confira o Player.':'Erro: '+e.type});
+}
+
+/* ---------- eventos ---------- */
+function unlock(){au.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';au.play().catch(()=>{})}
+$('r-player').onclick=()=>{role='player';$('role-ov').classList.add('hidden');$('role-label').textContent='Player • Pastas E Faixas';show($('c-player'),true);unlock();startPlayer();setView('lib');renderAll()};
+$('r-remote').onclick=()=>{role='remote';$('role-ov').classList.add('hidden');$('role-label').textContent='Controle • Pastas E Faixas';show($('c-remote'),true);$('btn-root').classList.add('hidden');setConn();setView('conn');renderAll()};
+$('btn-connect').onclick=connect;
+$('btn-conn').onclick=()=>setView(curView==='conn'?'lib':'conn');
+$('nav-lib').onclick=()=>setView('lib');$('nav-conn').onclick=()=>setView('conn');
+
+const openRoot=()=>{if(role==='player')show($('root-modal'),true)};
+$('btn-root').onclick=openRoot;$('btn-root2').onclick=openRoot;
+$('root-cancel').onclick=()=>show($('root-modal'),false);
+['in-dir','in-files'].forEach(id=>$(id).addEventListener('change',e=>{show($('root-modal'),false);buildLib(e.target.files);e.target.value=''}));
+
+$('ftree').onclick=e=>{
+  const t=e.target.closest('[data-tog]');
+  if(t){const p=t.dataset.tog;open.has(p)?open.delete(p):open.add(p);renderTree();return}
+  const b=e.target.closest('[data-node]');if(!b)return;
+  const n=nodes.get(b.dataset.node);if(!n)return;
+  pend=n;
+  $('fm-title').textContent=n.name;
+  $('fm-sub').textContent=cnt(n)+' faixas'+(n.kids.size?' • '+n.kids.size+' subpasta'+(n.kids.size>1?'s':''):'');
+  show($('fold-modal'),true);
+};
+$('fm-now').onclick=()=>folderAct('now');
+$('fm-queue').onclick=()=>folderAct('queue');
+$('fm-view').onclick=()=>{const fs=allFs(pend);show($('fold-modal'),false);if(fs.length){viewF=fs[0];$('q').value='';$('q-clear').classList.add('hidden');lastKey='';renderAll()}};
+$('fm-cancel').onclick=()=>show($('fold-modal'),false);
+$('tracks').onclick=e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const m={t:b.dataset.a,f:+b.dataset.f,i:+b.dataset.i};
+  act(m);toast(m.t==='play'?'Tocando agora':'Adicionada à fila',m.t==='play'?'play_arrow':'playlist_add');
+};
+$('q').oninput=()=>{$('q-clear').classList.toggle('hidden',!$('q').value);renderTracks()};
+$('q-clear').onclick=()=>{$('q').value='';$('q-clear').classList.add('hidden');renderTracks()};
+
+$('b-play').onclick=()=>act({t:'toggle'});
+$('b-next').onclick=()=>act({t:'next'});
+$('b-prev').onclick=()=>act({t:'prev'});
+$('m-seek').addEventListener('input',()=>dragging=true);
+$('m-seek').addEventListener('change',e=>{dragging=false;act({t:'seek',v:e.target.value/1000})});
+$('m-vol').addEventListener('input',e=>act({t:'vol',v:e.target.value/100}));
+
+$('btn-rules').onclick=()=>{$('r-on').checked=rules.on;$('r-n').value=rules.n;$('r-n-v').textContent=rules.n;$('r-cyc').checked=rules.cyc;show($('rule-modal'),true)};
+$('r-n').oninput=()=>$('r-n-v').textContent=$('r-n').value;
+$('r-cancel').onclick=()=>show($('rule-modal'),false);
+$('r-save').onclick=()=>{
+  const r={on:$('r-on').checked,n:+$('r-n').value,cyc:$('r-cyc').checked};
+  show($('rule-modal'),false);
+  if(role==='remote'){rules=r;renderAll()}
+  act({t:'rules',r});
+  if(role==='player'){renderAll()}
+  toast('Regras salvas','autorenew');
+};
+
+setView('lib');renderAll();
+})();
+</script>
+</body></html>
