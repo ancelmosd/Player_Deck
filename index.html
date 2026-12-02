@@ -24,8 +24,17 @@
   #fold-modal>div,#rule-modal>div,#root-modal>div,#queue-modal>div{max-width:520px;margin:0 auto;max-height:96dvh!important;overflow-y:auto}
   #queue-modal>div{overflow-y:hidden}
   #v-conn.flex{max-width:520px;margin:0 auto;height:calc(100dvh - var(--hh));overflow-y:auto;padding-bottom:10rem}
+  #nav-grp{display:flex!important;height:auto!important;padding:0!important;gap:.25rem!important;align-items:center}
+  #nav-grp button{flex-direction:row!important;height:2.5rem!important;padding:0 .625rem;gap:.375rem;white-space:nowrap}
+  #nav-grp button span.font-label-xs{display:none!important;margin:0!important}
+  #btn-eq{display:none!important}
+  body.has-mini #v-mix,body.has-mini #v-eq{padding-bottom:9.5rem}
+}
+@media (min-width:900px){
+  #nav-grp span.font-label-xs{display:inline!important}
 }
 @media (min-width:640px) and (max-height:520px){
+  #nav-grp button{height:2rem!important}
   :root{--hh:2.75rem}
   header>div{height:2.75rem!important}
   header span.font-label-xs{display:none}
@@ -297,7 +306,7 @@
 </div>
 
 <nav class="fixed bottom-0 w-full z-40 pb-safe bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_-1px_10px_rgba(0,0,0,0.6)]">
-  <div class="grid grid-cols-4 h-16 px-space-xs items-center gap-space-xs">
+  <div id="nav-grp" class="grid grid-cols-4 h-16 px-space-xs items-center gap-space-xs">
     <button id="nav-lib" class="flex flex-col items-center justify-center h-12 rounded-lg transition-all active:scale-95"><span class="material-symbols-outlined text-[20px]">library_music</span><span class="font-label-xs text-label-xs uppercase mt-0.5">Pastas</span></button>
     <button id="nav-mix" class="flex flex-col items-center justify-center h-12 rounded-lg transition-all active:scale-95"><span class="material-symbols-outlined text-[20px]">equalizer</span><span class="font-label-xs text-label-xs uppercase mt-0.5">Mixer</span></button>
     <button id="nav-eq" class="flex flex-col items-center justify-center h-12 rounded-lg transition-all active:scale-95"><span class="material-symbols-outlined text-[20px]">tune</span><span class="font-label-xs text-label-xs uppercase mt-0.5">Equalizador</span></button>
@@ -1149,7 +1158,14 @@ function unlock(){au.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEA
 $('r-player').onclick=()=>{role='player';$('role-ov').classList.add('hidden');$('role-label').textContent='Player • Pastas E Faixas';show($('c-player'),true);unlock();initAudioGraph();if(audioCtx)audioCtx.resume().catch(()=>{});startPlayer();setView('lib');renderAll();restoreLast()};
 $('r-remote').onclick=()=>{role='remote';$('role-ov').classList.add('hidden');$('role-label').textContent='Controle • Pastas E Faixas';show($('c-remote'),true);$('btn-root').classList.add('hidden');setConn();setView('conn');renderAll()};
 $('btn-connect').onclick=()=>{rTries=0;connect()};
-$('btn-conn').onclick=()=>setView(curView==='conn'?'lib':'conn');$('btn-eq').onclick=()=>setView('eq');
+$('btn-conn').onclick=()=>setView(curView==='conn'?'lib':'conn');
+/* ---------- navegação: rodapé (celular em pé) <-> cabeçalho (paisagem/desktop) ---------- */
+(()=>{
+  const mq=matchMedia('(min-width:640px)'),grp=$('nav-grp'),nav=grp.parentNode,right=$('btn-q').parentNode;
+  const place=()=>{if(mq.matches)right.parentNode.insertBefore(grp,right);else nav.appendChild(grp)};
+  place();mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place);
+})();
+$('btn-eq').onclick=()=>setView('eq');
 $('nav-lib').onclick=()=>setView('lib');$('nav-mix').onclick=()=>setView('mix');$('nav-eq').onclick=()=>setView('eq');$('nav-conn').onclick=()=>setView('conn');
 
 const openRoot=()=>{if(role==='player'){$('root-rescan').classList.toggle('hidden',!rootH);show($('root-modal'),true)}};
