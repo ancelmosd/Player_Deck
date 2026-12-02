@@ -141,9 +141,9 @@
 .mon-light:active{transform:scale(.97)}
 .mon-spans{display:flex;gap:4px}.mon-spans .mix-btn{padding:4px 8px;font-size:10px}
 .mon-sc{margin-top:8px}
-.mon-sc-h{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.mon-sc-h{display:flex;align-items:center;gap:6px 8px;margin-bottom:4px;flex-wrap:wrap}
 .mon-dot{width:8px;height:8px;border-radius:50%}
-.mon-sc-h b{font:700 11px 'Space Grotesk',sans-serif;color:#e1e1ef}
+.mon-sc-h b{white-space:nowrap;font:700 11px 'Space Grotesk',sans-serif;color:#e1e1ef}
 .mon-val{font:700 13px 'JetBrains Mono',monospace;color:#c3f5ff;margin-left:auto}
 .mon-mm{font:600 9px 'JetBrains Mono',monospace;color:#8a92a6;white-space:nowrap}
 .mon-sc-h .mix-btn{padding:4px 8px;font-size:10px}
@@ -356,8 +356,8 @@
     <div class="mon-col">
       <section class="mon-card">
         <div class="mon-t-row"><span class="mon-t">OSCILOSCÓPIO ROLL · ATÉ 300 V</span><div class="mon-spans"><button class="mix-btn" data-span="10">10s</button><button class="mix-btn active" data-span="30">30s</button><button class="mix-btn" data-span="60">1min</button><button class="mix-btn" data-span="300">5min</button></div></div>
-        <div class="mon-sc"><div class="mon-sc-h"><span class="mon-dot" style="background:#00e5ff"></span><b>CANAL 1</b><span id="mv-0" class="mon-val">-- V</span><span id="mm-0" class="mon-mm"></span><button id="mp-0" class="mix-btn">PAUSAR</button></div><canvas id="ms-0" class="mon-s"></canvas></div>
-        <div class="mon-sc"><div class="mon-sc-h"><span class="mon-dot" style="background:#ff3d9a"></span><b>CANAL 2</b><span id="mv-1" class="mon-val">-- V</span><span id="mm-1" class="mon-mm"></span><button id="mp-1" class="mix-btn">PAUSAR</button></div><canvas id="ms-1" class="mon-s"></canvas></div>
+        <div class="mon-sc"><div class="mon-sc-h"><span class="mon-dot" style="background:#00e5ff"></span><b>CANAL A · 30–80 Hz</b><span id="mv-0" class="mon-val">-- V</span><span id="mm-0" class="mon-mm"></span><button id="mp-0" class="mix-btn">PAUSAR</button></div><canvas id="ms-0" class="mon-s"></canvas></div>
+        <div class="mon-sc"><div class="mon-sc-h"><span class="mon-dot" style="background:#ff3d9a"></span><b>CANAL B · 200–600 Hz</b><span id="mv-1" class="mon-val">-- V</span><span id="mm-1" class="mon-mm"></span><button id="mp-1" class="mix-btn">PAUSAR</button></div><canvas id="ms-1" class="mon-s"></canvas></div>
       </section>
     </div>
   </div>
@@ -469,7 +469,7 @@ let rules={on:true,n:3,cyc:true};
 const EQ_FREQS=[31,62,125,250,500,1000,2000,4000,8000,16000];
 const EQ_PRESETS={flat:[0,0,0,0,0,0,0,0,0,0],rock:[4,3,2,0,-1,1,2,3,3,4],pop:[-1,1,3,4,2,0,1,2,2,1],dance:[5,4,2,0,-1,2,3,4,4,3],sertanejo:[3,2,1,0,1,2,3,2,1,1],voice:[-3,-2,-1,1,3,4,3,2,1,0],bass:[7,6,5,3,1,0,0,0,0,0],loudness:[5,4,2,0,-1,0,2,3,4,4]};
 let eq={on:true,gains:[0,0,0,0,0,0,0,0,0,0],preamp:0,limiter:true,preset:'flat'};
-let audioCtx=null,sourceNode=null,eqNodes=[],preampNode=null,limiterNode=null,busIn=null,eqReady=false;
+let audioCtx=null,sourceNode=null,eqNodes=[],preampNode=null,limiterNode=null,busIn=null,masterAn=null,eqReady=false;
 const au2=$('au2');let deckNodes={A:null,B:null},deckState={A:{f:-1,i:-1,playing:false,trim:1,fader:1,hi:0,mid:0,low:0,fx:'off',filter:50,mute:false,kills:{hi:false,mid:false,low:false}},B:{f:-1,i:-1,playing:false,trim:1,fader:1,hi:0,mid:0,low:0,fx:'off',filter:50,mute:false,kills:{hi:false,mid:false,low:false}}},cross=0,masterVol=.9,mixMode='iso';
 let viewF=0, played=0, queue=[], dragging=false, lastKey='';
 
@@ -649,7 +649,7 @@ function initAudioGraph(){
     EQ_FREQS.forEach((f,i)=>{const n=audioCtx.createBiquadFilter();n.type='peaking';n.frequency.value=f;n.Q.value=1.15;n.gain.value=eq.gains[i];prev.connect(n);prev=n;eqNodes.push(n)});
     preampNode=audioCtx.createGain();preampNode.gain.value=Math.pow(10,eq.preamp/20);prev.connect(preampNode);prev=preampNode;
     limiterNode=audioCtx.createDynamicsCompressor();limiterNode.threshold.value=-3;limiterNode.knee.value=0;limiterNode.ratio.value=12;limiterNode.attack.value=.003;limiterNode.release.value=.18;
-    prev.connect(limiterNode);limiterNode.connect(audioCtx.destination);const low=audioCtx.createBiquadFilter(),mid=audioCtx.createBiquadFilter(),hi=audioCtx.createBiquadFilter();low.type='lowshelf';low.frequency.value=250;mid.type='peaking';mid.frequency.value=1000;mid.Q.value=.8;hi.type='highshelf';hi.frequency.value=4000;const fx=audioCtx.createBiquadFilter();fx.type='lowpass';const gain=audioCtx.createGain(),crossGain=audioCtx.createGain(),master=audioCtx.createGain(),analyser=audioCtx.createAnalyser();sourceNode.connect(low);low.connect(mid);mid.connect(hi);hi.connect(fx);fx.connect(gain);gain.connect(crossGain);crossGain.connect(master);master.connect(busIn);gain.connect(analyser);deckNodes.A={low,mid,hi,fx,gain,cross:crossGain,master,analyser};eqReady=true;applyEq();initDeckBGraph();updateMixerAudio();
+    prev.connect(limiterNode);limiterNode.connect(audioCtx.destination);masterAn=audioCtx.createAnalyser();masterAn.fftSize=8192;masterAn.smoothingTimeConstant=0.55;limiterNode.connect(masterAn);const low=audioCtx.createBiquadFilter(),mid=audioCtx.createBiquadFilter(),hi=audioCtx.createBiquadFilter();low.type='lowshelf';low.frequency.value=250;mid.type='peaking';mid.frequency.value=1000;mid.Q.value=.8;hi.type='highshelf';hi.frequency.value=4000;const fx=audioCtx.createBiquadFilter();fx.type='lowpass';const gain=audioCtx.createGain(),crossGain=audioCtx.createGain(),master=audioCtx.createGain(),analyser=audioCtx.createAnalyser();sourceNode.connect(low);low.connect(mid);mid.connect(hi);hi.connect(fx);fx.connect(gain);gain.connect(crossGain);crossGain.connect(master);master.connect(busIn);gain.connect(analyser);deckNodes.A={low,mid,hi,fx,gain,cross:crossGain,master,analyser};eqReady=true;applyEq();initDeckBGraph();updateMixerAudio();
   }catch(e){console.warn('Equalizador indisponível:',e);toast('Não foi possível iniciar o áudio processado','error')}
 }
 function applyEq(){
@@ -890,6 +890,7 @@ function connect(auto){
     cn.on('data',m=>{
       rRx=Date.now();
       if(m.t==='hb')return;
+      if(m.t==='bands'){bandsRx=Date.now();MON.feed({ch1:m.a,ch2:m.b});return}
       if(m.t==='wave'){waves[m.deck]=m.peaks?{peaks:Uint8Array.from(m.peaks),bps:m.bps,dur:m.dur}:null;ovCols[m.deck]=null;return}
       if(m.t==='pos'){const n=Date.now();['A','B'].forEach(k=>{const q=m.p[k];wavePos[k]={cur:q.c,dur:q.d,play:q.p,ts:n}});return}
       if(m.t==='newcode'){$('rcode').value=m.c;rTries=0;connect(true);return}
@@ -1227,7 +1228,7 @@ const MON={
     const t=d.t||Date.now();
     if(d.v12!=null)this.v12=d.v12;
     if(d.v220!=null)this.v220=d.v220;
-    [d.ch1,d.ch2].forEach((v,i)=>{if(v==null)return;const b=this.buf[i];b.push({t,v});if(b.length>3300)b.splice(0,300)});
+    [d.ch1,d.ch2].forEach((v,i)=>{if(v==null)return;const b=this.buf[i];b.push({t,v});if(b.length>6600)b.splice(0,600)});
   },
   setLight(i,on){this.light[i]=!!on;monLightUI()}
 };
@@ -1235,9 +1236,36 @@ function monSimStep(){
   const t=Date.now()/1000;
   const v12=12.45+Math.sin(t/17)*0.25+(Math.random()-.5)*0.06;
   const v220=221+Math.sin(t/23)*3.5+(Math.random()-.5)*1.2;
-  MON.feed({v12,v220,ch1:v220+(Math.random()-.5)*0.8,ch2:127+Math.sin(t/11)*6+Math.sin(t/3.1)*1.5+(Math.random()-.5)});
+  MON.feed({v12,v220});
 }
 setInterval(()=>{if(MON.sim)monSimStep()},100);
+/* Canais do osciloscópio (virtual): seguem o ÁUDIO que está tocando.
+   Canal A = faixa 30–80 Hz | Canal B = faixa 200–600 Hz  (nível convertido para 0–300 V).
+   Calibração: MON_DB_MIN dB = 0 V  e  MON_DB_MAX dB = 300 V. */
+const MON_DB_MIN=-80,MON_DB_MAX=-18;let monFB=null,monTick=0,bandsRx=0;
+function monBands(){
+  if(!masterAn||!audioCtx)return [0,0];
+  const n=masterAn.frequencyBinCount;if(!monFB||monFB.length!==n)monFB=new Float32Array(n);
+  masterAn.getFloatFrequencyData(monFB);
+  const bw=audioCtx.sampleRate/masterAn.fftSize;
+  const band=(f0,f1)=>{
+    const i0=Math.max(1,Math.floor(f0/bw)),i1=Math.min(n-1,Math.ceil(f1/bw));let s=0,c=0;
+    for(let i=i0;i<=i1;i++){const d=monFB[i];s+=isFinite(d)?Math.pow(10,d/20):0;c++}
+    const m=c?s/c:0,db=m>0?20*Math.log10(m):-140;
+    return Math.min(300,Math.max(0,(db-MON_DB_MIN)/(MON_DB_MAX-MON_DB_MIN)*300));
+  };
+  return [band(30,80),band(200,600)];
+}
+setInterval(()=>{
+  if(!MON.sim||!role)return;
+  let a=null,b=null;
+  if(role==='remote'){if(Date.now()-bandsRx>1500){a=0;b=0}}   /* sem dados do Player: linha em zero */
+  else{
+    [a,b]=monBands();
+    if(role==='player'&&conns.length&&(++monTick%2===0))broadcast({t:'bands',a:Math.round(a*10)/10,b:Math.round(b*10)/10});
+  }
+  if(a!=null)MON.feed({ch1:a+Math.random()*.6,ch2:b+Math.random()*.6});
+},50);
 function monFit(cv){
   const dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return null;
   if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
@@ -1273,13 +1301,15 @@ function monScope(i){
   x.fillStyle='#6f7689';x.textAlign='left';x.fillText('-'+(MON.span>=60?(MON.span/60)+'min':MON.span+'s'),L,h-3);x.textAlign='right';x.fillText('agora',w-R,h-3);
   const buf=MON.buf[i],s=Math.max(0,monLB(buf,t0)-1);
   let first=true,lastV=null,mn=1e9,mx=-1e9,lx=0;
-  x.beginPath();
+  x.beginPath();let lpx=-9;
   for(let k=s;k<buf.length;k++){
     const p=buf[k];if(p.t>now)break;
     const px=L+(p.t-t0)/span*pw,py=Y(p.v);
-    if(first){x.moveTo(Math.max(L,px),py);first=false}else x.lineTo(Math.max(L,px),py);
     if(p.t>=t0){if(p.v<mn)mn=p.v;if(p.v>mx)mx=p.v}
     lastV=p.v;lx=px;
+    if(!first&&px-lpx<0.6)continue;
+    lpx=px;
+    if(first){x.moveTo(Math.max(L,px),py);first=false}else x.lineTo(Math.max(L,px),py);
   }
   if(lastV!=null){
     x.lineTo(L+pw,Y(lastV));
