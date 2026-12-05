@@ -203,18 +203,71 @@
 /* ---------- Mixer deitado: deck A | linha do tempo + master | deck B ---------- */
 @media (orientation:landscape) and (min-width:640px){
   #v-mix .mix-wrap{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,36%) minmax(0,1fr);gap:10px;align-items:start;padding:8px 12px}
-  #v-mix .mix-top{grid-column:2;grid-row:1;justify-content:center;margin:0}
-  #v-mix .mix-top>div:first-child{display:none}
-  #v-mix .mix-tools{grid-column:2;grid-row:2;margin:0;justify-content:center}
+  #v-mix .mix-bar{grid-column:1/-1;grid-row:1;justify-content:center;margin:0}
+  #v-mix .mix-title{display:none}
   #v-mix .mix-grid{display:contents}
-  #v-mix .mix-deck.a{grid-column:1;grid-row:1/5}
-  #v-mix .mix-wave{grid-column:2;grid-row:3;margin:0}
-  #v-mix .mix-master{grid-column:2;grid-row:4;margin:0}
+  #v-mix .mix-deck.a{grid-column:1;grid-row:2/4}
+  #v-mix .mix-wave{grid-column:2;grid-row:2;margin:0}
+  #v-mix .mix-master{grid-column:2;grid-row:3;margin:0}
   #v-mix .mix-master p{display:none}
-  #v-mix .mix-deck.b{grid-column:3;grid-row:1/5}
+  #v-mix .mix-deck.b{grid-column:3;grid-row:2/4}
   body.has-mini #v-mix,body.has-mini #v-eq,body.has-mini #v-smp{padding-bottom:9.5rem}
 }
 @media (orientation:landscape) and (min-width:640px) and (max-height:520px){#v-mix .mix-eq input{height:56px}}
+/* ---------- barra minimalista do Mixer ---------- */
+.mix-bar{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;justify-content:space-between}
+.mix-title{margin-right:auto}
+.mix-grp{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.mix-grp+.mix-grp{padding-left:12px;border-left:1px solid #2a2d3a}
+.mix-bar .mix-btn{padding:5px 10px;font-size:10px;border-radius:7px;line-height:1.1;letter-spacing:.04em;white-space:nowrap}
+/* ---------- mini player: minimizar / fechar ---------- */
+.mini-ib,.mini-pp{width:32px;height:32px;border-radius:50%;background:#282933;color:#e1e1ef;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mini-ib .material-symbols-outlined,.mini-pp .material-symbols-outlined{font-size:20px}
+.mini-ib:active,.mini-pp:active{transform:scale(.92)}
+.mini-pp{display:none;background:#00e5ff;color:#001f24}
+#mini.min .mini-pp{display:flex}
+#mini.min>div>input,#mini.min>div>div:last-child{display:none!important}
+#mini.min #m-sub{display:none}
+body.mini-min.has-mini #lib-main{padding-bottom:3.5rem!important}
+body.mini-min.has-mini #v-mix,body.mini-min.has-mini #v-eq,body.mini-min.has-mini #v-smp,body.mini-min.has-mini #v-mon{padding-bottom:4rem!important}
+/* ---------- Mixer sem rolagem (tablet / computador) ---------- */
+@media (min-width:900px) and (min-height:580px){
+  #v-mix.flex{height:calc(100dvh - var(--hh));overflow:hidden}
+  body.has-mini #v-mix.flex{height:calc(100dvh - var(--hh) - 3.6rem);padding-bottom:0!important}
+  /* com o mini player aberto, no Mixer ele fica em formato compacto */
+  body.view-mix #mini>div>input,body.view-mix #mini>div>div:last-child{display:none!important}
+  body.view-mix #mini .mini-pp{display:flex}
+  body.view-mix #mini #m-sub,body.view-mix #mini-min{display:none}
+  #v-mix .mix-wrap{height:100%;grid-template-columns:minmax(0,1fr) minmax(250px,26%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:8px 10px;padding:6px 12px;align-items:stretch}
+  #v-mix .mix-deck{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:min-content;align-content:start;gap:clamp(6px,1.6vh,22px) 10px;padding:8px 10px;overflow:hidden;min-height:0}
+  #v-mix .mix-deck>*{margin:0!important}
+  #v-mix .mix-deck>:nth-child(-n+4){grid-column:1/-1}
+  #v-mix .mix-deck>:nth-child(5){grid-column:1;grid-row:5}
+  #v-mix .mix-deck>:nth-child(7){grid-column:1;grid-row:6}
+  #v-mix .mix-deck>:nth-child(8){grid-column:1;grid-row:7}
+  #v-mix .mix-deck>:nth-child(6){grid-column:2;grid-row:5/8}
+  #v-mix .mix-deck>:nth-child(9){grid-column:1/-1;grid-row:8}
+  #v-mix .mix-select{padding:clamp(6px,1.2vh,12px) 8px}
+  #v-mix .mix-deck .mix-btn{padding:clamp(6px,1.2vh,14px) 8px}
+  #v-mix .mix-row{margin:0}
+  #v-mix .mix-eq{padding:0;gap:4px}
+  #v-mix .mix-eq .mix-knob{padding:4px 2px;gap:3px}
+  #v-mix .mix-eq input{height:clamp(52px,15vh,170px)}
+  #v-mix .mix-eq .mix-btn{padding:3px 6px;font-size:9px}
+  #v-mix .dj-box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(5px,1vh,14px) 10px;padding-top:6px}
+  #v-mix .dj-box>:nth-child(1){grid-column:1;grid-row:1}
+  #v-mix .dj-box>:nth-child(2){grid-column:1;grid-row:2}
+  #v-mix .dj-box>:nth-child(3){grid-column:1;grid-row:3}
+  #v-mix .dj-box>:nth-child(4){grid-column:2;grid-row:1}
+  #v-mix .dj-box>:nth-child(5){grid-column:2;grid-row:2}
+  #v-mix .dj-pad{height:clamp(24px,5vh,48px)}
+  #v-mix .dj-lp{height:clamp(22px,4.4vh,42px)}
+  #v-mix .mix-wave{display:flex;flex-direction:column;min-height:0;overflow:hidden;padding:8px}
+  #v-mix .wv-deck{flex:1;display:flex;flex-direction:column;min-height:0;margin-top:6px}
+  #v-mix .wv-z{flex:3 1 0;height:auto;min-height:36px}
+  #v-mix .wv-o{flex:1 1 0;height:auto;min-height:22px;margin-top:4px}
+  #v-mix .mix-master{padding:8px 10px}
+}
 .mon-sc-h{display:flex;align-items:center;gap:6px 8px;margin-bottom:4px;flex-wrap:wrap}
 .mon-dot{width:8px;height:8px;border-radius:50%}
 .mon-sc-h b{white-space:nowrap;font:700 11px 'Space Grotesk',sans-serif;color:#e1e1ef}
@@ -353,8 +406,11 @@
 <!-- ============ MIXER DJ ============ -->
 <div id="v-mix" class="hidden flex-col w-full">
  <div class="mix-wrap">
-  <div class="mix-top"><div><div class="font-headline-sm text-headline-sm">MIXER DJ</div><div class="font-body-sm text-on-surface-variant">Dois decks independentes • processamento no Player</div></div><div class="flex gap-2"><button id="mix-mode-iso" class="mix-btn active">ISOLATOR</button><button id="mix-mode-std" class="mix-btn">STD</button><button id="midi-open" class="mix-btn">🎹 MIDI</button></div></div>
-  <div class="mix-tools"><button id="rec-btn" class="mix-btn">● REC</button><button id="rec-dl" class="mix-btn hidden">⬇ BAIXAR MIX</button><button id="auto-btn" class="mix-btn">AUTO-MIX: DESLIGADO</button><button id="auto-len" class="mix-btn" title="Duração da transição">16s</button></div>
+  <div class="mix-bar">
+   <div class="mix-title"><div class="font-headline-sm text-headline-sm">MIXER DJ</div><div class="font-body-sm text-on-surface-variant">Dois decks independentes • processamento no Player</div></div>
+   <div class="mix-grp"><button id="mix-mode-iso" class="mix-btn active">ISOLATOR</button><button id="mix-mode-std" class="mix-btn">STD</button><button id="midi-open" class="mix-btn">🎹 MIDI</button></div>
+   <div class="mix-grp"><button id="rec-btn" class="mix-btn">● REC</button><button id="rec-dl" class="mix-btn hidden" title="Baixar mix gravado">⬇ MIX</button><button id="auto-btn" class="mix-btn">AUTO-MIX</button><button id="auto-len" class="mix-btn" title="Duração da transição">⏱ 16s</button></div>
+  </div>
   <div class="mix-grid">
    <section class="mix-deck a" data-deck="A"><div class="flex justify-between items-center"><b style="color:#00e5ff;font:700 18px 'Space Grotesk'">DECK A</b><span id="a-status" class="mix-label">PARADO</span></div><select id="a-track" class="mix-select"><option value="">Selecione uma música</option></select><div class="flex gap-2"><button id="a-load" class="mix-btn flex-1">CARREGAR</button><button id="a-play" class="mix-btn active flex-1">▶ PLAY</button></div><div class="mix-vu"><i id="a-vu"></i></div>
     <div class="mix-row"><div class="mix-knob" style="width:48%"><label>TRIM</label><input id="a-trim" type="range" min="0" max="2" step=".01" value="1"><span id="a-trim-v" class="mix-val">1.00</span></div><div class="mix-knob" style="width:48%"><label>FADER</label><input id="a-fader" type="range" min="0" max="1" step=".01" value="1"><span id="a-fader-v" class="mix-val">100%</span></div></div>
@@ -436,6 +492,9 @@
         <div id="m-sub" class="font-body-sm text-body-sm text-on-surface-variant truncate"></div>
       </div>
       <span id="m-time" class="font-label-xs text-label-xs text-on-surface-variant"></span>
+      <button id="mp-play2" class="mini-pp" aria-label="Tocar/pausar"><span id="b-play-i2" class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">play_arrow</span></button>
+      <button id="mini-min" class="mini-ib" aria-label="Minimizar"><span id="mini-min-i" class="material-symbols-outlined">expand_more</span></button>
+      <button id="mini-x" class="mini-ib" aria-label="Fechar player"><span class="material-symbols-outlined">close</span></button>
     </div>
     <input id="m-seek" type="range" min="0" max="1000" value="0" class="w-full accent-primary-container"/>
     <div class="flex items-center gap-2">
@@ -608,7 +667,7 @@ function toast(txt,icon='check_circle'){
 const show=(el,on)=>{el.classList.toggle('hidden',!on);el.classList.toggle('flex',on)};
 let curView='lib';
 function setView(v){
-  curView=v;
+  curView=v;document.body.classList.toggle('view-mix',v==='mix');
   $('v-lib').classList.toggle('hidden',v!=='lib');
   show($('v-conn'),v==='conn');show($('v-eq'),v==='eq');show($('v-mix'),v==='mix');show($('v-mon'),v==='mon');show($('v-smp'),v==='smp');
   const on='text-primary-container bg-surface-container-high/80',off='text-on-surface-variant';
@@ -761,7 +820,7 @@ function renderMini(){
   $('m-title').textContent=t.t;$('m-sub').textContent=(t.a?t.a+' • ':'')+lib.folders[S.f].n;
   $('m-time').textContent=fmt(S.cur)+' / '+fmt(S.dur);
   if(!dragging)$('m-seek').value=S.dur?Math.round(S.cur/S.dur*1000):0;
-  $('b-play-i').textContent=S.playing?'pause':'play_arrow';
+  $('b-play-i').textContent=S.playing?'pause':'play_arrow';$('b-play-i2').textContent=S.playing?'pause':'play_arrow';
   if(document.activeElement!==$('m-vol'))$('m-vol').value=Math.round(S.vol*100);
 }
 
@@ -914,6 +973,7 @@ function exec(m){
       qsync();
       break}
     case 'toggle':au.paused?au.play().catch(()=>{}):au.pause();break;
+    case 'stop':au.pause();deckState.A.playing=false;try{updateMixerAudio()}catch(e){}S.f=-1;S.i=-1;if('mediaSession' in navigator)navigator.mediaSession.playbackState='none';break;
     case 'next':advance(true);break;
     case 'prev':if(au.currentTime>3)au.currentTime=0;else if(S.i>0)playTrack(S.f,S.i-1);else au.currentTime=0;break;
     case 'seek':if(au.duration)au.currentTime=m.v*au.duration;break;
@@ -1712,7 +1772,7 @@ function recUI(){
   b.textContent=REC.on?('■ '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')):'● REC';
   b.classList.toggle('active',REC.on);
   const dl=$('rec-dl');dl.classList.toggle('hidden',!REC.last||role==='remote');
-  if(REC.last)dl.textContent='⬇ BAIXAR MIX ('+(REC.last.size/1048576).toFixed(1)+' MB)';
+  if(REC.last)dl.textContent='⬇ MIX ('+(REC.last.size/1048576).toFixed(1)+' MB)';
 }
 function recToggle(){
   if(REC.on){try{REC.mr.stop()}catch(e){}return}
@@ -1816,8 +1876,8 @@ function renderDJ(){
     [1,2,4,8].forEach(n=>$(p+'-lp'+n).classList.toggle('active',!!(d.loop&&d.loop.on&&d.loop.beats===n)));
   });
   $('auto-btn').classList.toggle('active',AUTO.on);
-  $('auto-btn').textContent='AUTO-MIX: '+(AUTO.on?'LIGADO':'DESLIGADO');
-  $('auto-len').textContent=AUTO.len+'s';
+  $('auto-btn').textContent=(AUTO.on?'● ':'')+'AUTO-MIX';
+  $('auto-len').textContent='⏱ '+AUTO.len+'s';
   recUI();
 }
 ['A','B'].forEach(k=>{
@@ -1995,6 +2055,12 @@ $('q').oninput=()=>{$('q-clear').classList.toggle('hidden',!$('q').value);render
 $('q-clear').onclick=()=>{$('q').value='';$('q-clear').classList.add('hidden');renderTracks()};
 
 $('mp-play').onclick=()=>act({t:'toggle'});
+$('mp-play2').onclick=()=>act({t:'toggle'});
+$('mini-x').onclick=()=>act({t:'stop'});
+let miniMin=false;try{miniMin=localStorage.getItem('dd-mini-min')==='1'}catch(e){}
+function applyMini(){const m=$('mini');m.classList.toggle('min',miniMin);document.body.classList.toggle('mini-min',miniMin);$('mini-min-i').textContent=miniMin?'expand_less':'expand_more';$('mini-min').setAttribute('aria-label',miniMin?'Expandir player':'Minimizar player')}
+$('mini-min').onclick=()=>{miniMin=!miniMin;try{localStorage.setItem('dd-mini-min',miniMin?'1':'0')}catch(e){}applyMini()};
+applyMini();
 $('b-next').onclick=()=>act({t:'next'});
 $('b-prev').onclick=()=>act({t:'prev'});
 $('m-seek').addEventListener('input',()=>dragging=true);
