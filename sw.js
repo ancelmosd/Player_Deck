@@ -1,5 +1,5 @@
 /* DualDeck PWA - service worker */
-const VER = 'dualdeck-v3';
+const VER = 'dualdeck-v4';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 /* bibliotecas externas que o app usa: ficam guardadas após o primeiro carregamento com internet */
 const CDN = ['cdn.tailwindcss.com', 'cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
