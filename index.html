@@ -502,6 +502,10 @@ body.has-mini #v-rmx{padding-bottom:9.5rem}
     </div>
   </section>
 
+    <section class="px-margin py-space-xs"><button id="nd-open" class="w-full p-space-sm rounded-xl bg-surface-container flex items-center justify-between gap-space-sm active:scale-95 transition-transform">
+    <div class="flex items-center gap-space-xs min-w-0"><div class="w-7 h-7 rounded-full bg-secondary-container/20 text-secondary flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-[16px]">cloud</span></div><div class="flex flex-col min-w-0 text-left"><span class="font-headline-sm text-label-sm font-bold">Streaming · Navidrome</span><span id="nd-status" class="font-label-xs text-label-xs text-on-surface-variant truncate">Toque para abrir</span></div></div>
+    <span class="material-symbols-outlined text-primary">chevron_right</span></button></section>
+
   <section class="w-full pt-space-xs pb-space-sm">
     <div class="px-margin flex items-center justify-between mb-1.5">
       <span class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">alt_route</span>Subpastas</span>
@@ -822,6 +826,21 @@ body.has-mini #v-rmx{padding-bottom:9.5rem}
 </div>
 
 <!-- ============ MODAL: MIDI ============ -->
+<div id="nd-modal" class="fixed inset-0 z-50 bg-surface-container-lowest" style="display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px)">
+  <div class="flex items-center justify-between px-margin h-14 flex-shrink-0"><div class="font-headline-sm text-headline-sm">☁ Navidrome</div><div class="flex gap-2"><button id="nd-cfg" class="mix-btn">⚙ CONTA</button><button id="nd-x" class="mix-btn">FECHAR</button></div></div>
+  <div id="nd-cfgbox" class="px-margin pb-3 flex-col gap-2" style="display:none">
+    <input id="nd-url" type="url" placeholder="Endereço do servidor (ex.: https://musica.meudominio.com)" class="w-full h-10 px-3 rounded-lg bg-surface-container-high text-on-surface font-label-md outline-none">
+    <div class="flex gap-2"><input id="nd-user" type="text" autocomplete="username" placeholder="Usuário" class="flex-1 min-w-0 h-10 px-3 rounded-lg bg-surface-container-high text-on-surface font-label-md outline-none"><input id="nd-pass" type="password" autocomplete="current-password" placeholder="Senha" class="flex-1 min-w-0 h-10 px-3 rounded-lg bg-surface-container-high text-on-surface font-label-md outline-none"></div>
+    <div class="flex flex-wrap gap-2"><button id="nd-save" class="mix-btn active">TESTAR E SALVAR</button><button id="nd-scan" class="mix-btn">ESCANEAR SERVIDOR</button><button id="nd-clr" class="mix-btn">LIMPAR STREAMING DA BIBLIOTECA</button></div>
+    <div id="nd-msg" class="font-label-xs text-label-xs text-on-surface-variant"></div>
+  </div>
+  <div class="flex flex-col flex-1 min-h-0">
+    <div class="px-margin pb-2 flex-shrink-0"><input id="nd-q" type="search" placeholder="Buscar artista, álbum ou música..." class="w-full h-10 px-3 rounded-lg bg-surface-container-high text-on-surface font-label-md outline-none"></div>
+    <div id="nd-chips" class="px-margin flex gap-2 overflow-x-auto pb-2 flex-shrink-0"></div>
+    <div class="px-margin flex items-center gap-2 pb-1 flex-shrink-0"><button id="nd-back" class="mix-btn" style="display:none">◀ VOLTAR</button><span id="nd-title" class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider flex-1 min-w-0 truncate"></span><button id="nd-playall" class="mix-btn" style="display:none">▶ TOCAR TUDO</button></div>
+    <div id="nd-list" class="flex-1 overflow-y-auto px-margin flex flex-col gap-1" style="padding-bottom:90px"></div>
+  </div>
+</div>
 <div id="midi-modal" class="fixed inset-0 z-50 bg-surface-container-lowest/80 backdrop-blur-md hidden flex-col justify-end p-margin pb-20">
   <div class="w-full bg-surface-container rounded-2xl p-space-md shadow-2xl flex flex-col gap-space-sm">
     <div class="flex justify-between items-center"><h2 class="font-headline-sm text-headline-sm">🎹 Controlador MIDI</h2><button id="midi-close" class="mix-btn">FECHAR</button></div>
@@ -1384,6 +1403,7 @@ function exec(m){
     case 'vol':au.volume=m.v;break;
     case 'lamp':lampSet(m.n,m.on,true);break;
     case 'remix':remixCmd(m.m);break;
+    case 'ndopen':ndOpen(m);break;
     case 'bkexp':broadcast({t:'bkdata',json:bkDump()});break;
     case 'bkimp':bkLoad(m.json);break;
     case 'eq':{const k=m.deck||'A';EQS[k]={...EQS[k],...m.eq,comp:{...CD,...EQS[k].comp,...m.eq.comp}};if(k===eqSel)eq=EQS[k];applyEq();persistEqFor(k);if(k===eqSel)renderEq();if(role==='player')broadcast({t:'eq',eq:EQS[k],deck:k});break}
@@ -1477,7 +1497,7 @@ function makePlayerPeer(c){
   pr.on('connection',cn=>{
     cn._t0=Date.now();conns.push(cn);
     cn.on('open',()=>{$('pst').textContent='✅ Controle conectado';setConn();cn.send({t:'lib',lib});cn.send({t:'st',S,rules,q:queue.length});cn.send({t:'q',q:queue});['A','B'].forEach(k=>{cn.send({t:'eq',eq:EQS[k],deck:k});cn.send({t:'prof',txt:PT[k],deck:k})});cn.send(smpMsg());cn.send(remixSnap());['A','B'].forEach(k=>{if(STEMPK[k])cn.send(stemPkMsg(k))});cn.send(mixSnap());['A','B'].forEach(k=>{const W=waves[k];if(W&&W.l)cn.send({t:'wave',deck:k,l:Array.from(W.l),m:Array.from(W.m),h:Array.from(W.h),bps:W.bps,dur:W.dur})});toast('Controle conectado','cast_connected')});
-    cn.on('data',m=>{cn._rx=Date.now();if(m&&m.t==='ping')return;if(m&&m.t==='edpk'){edServe(cn,m);return}exec(m)});
+    cn.on('data',m=>{cn._rx=Date.now();if(m&&m.t==='ping')return;if(m&&m.t==='edpk'){edServe(cn,m);return}if(m&&m.t==='ndreq'){ndServe(cn,m);return}exec(m)});
     cn.on('close',()=>{conns=conns.filter(x=>x!==cn);$('pst').textContent=conns.length?'✅ Controle conectado':'Controle desconectado';setConn()});
   });
 }
@@ -1546,6 +1566,7 @@ function connect(auto){
       if(m.t==='gr'){pushM(m.d,m.g,1,m.k,m.i,m.o);return}
       if(m.t==='lamp'){lampSet(m.n,m.on,true);return}
       if(m.t==='remix'){remixApply(m);return}
+      if(m.t==='ndres'){ndRx(m);return}
       if(m.t==='stempk'){STEMPK[m.deck]=m.pk?Object.fromEntries(Object.entries(m.pk).map(([a,b])=>[a,Uint8Array.from(b)])):null;return}
       if(m.t==='prof'){const k=m.deck||'A';PT[k]=m.txt;const e=$('eq-prof');if(e&&k===eqSel)e.textContent=m.txt;return}
       if(m.t==='edpk'){edRx(m);return}
@@ -1960,6 +1981,7 @@ async function scanDir(dir,rel,out){
 }
 /* o arquivo só é aberto (getFile) quando a música vai tocar: evita milhares de consultas lentas no Android */
 async function fileOf(x){
+  if(x.nd)return ndFile(x);
   if(x.rel===undefined)return x;
   if(!rootH)throw new Error('sem pasta');
   const parts=x.rel.split('/'),name=parts.pop();let d=rootH,key='';
@@ -2752,6 +2774,139 @@ $('rmx-mimp').onclick=()=>role==='player'?$('rmx-mf').click():toast('Importe o m
 $('rmx-mf').onchange=aiImport;
 $('rmx-mdel').onclick=()=>role==='player'?aiModelDelete():toast('Remova o modelo no aparelho Player','info');
 aiModelRefresh();
+
+/* ---------- STREAMING: Navidrome (API Subsonic) ----------
+   As credenciais ficam só no Player. O controle remoto navega pelo Player (ndreq/ndres) e as faixas entram na biblioteca como pastas "☁ Navidrome / ...".
+   Ao carregar num deck, a música é baixada (formato original, sem transcodificar), guardada no cache do navegador e tratada como um arquivo local. */
+function md5(s){
+  const k=[],r=[7,12,17,22,5,9,14,20,4,11,16,23,6,10,15,21];for(let i=0;i<64;i++)k[i]=Math.floor(Math.abs(Math.sin(i+1))*4294967296)>>>0;
+  const b=unescape(encodeURIComponent(s)),n=b.length,w=[];
+  for(let i=0;i<n;i++)w[i>>2]|=b.charCodeAt(i)<<((i%4)*8);
+  w[n>>2]|=0x80<<((n%4)*8);const L=(((n+8)>>6)+1)*16;for(let i=0;i<L;i++)w[i]=w[i]|0;w[L-2]=n*8;
+  let a0=0x67452301,b0=0xefcdab89|0,c0=0x98badcfe|0,d0=0x10325476;
+  for(let o=0;o<L;o+=16){let A=a0,B=b0,C=c0,D=d0;
+    for(let i=0;i<64;i++){let F,g;
+      if(i<16){F=(B&C)|(~B&D);g=i}else if(i<32){F=(D&B)|(~D&C);g=(5*i+1)%16}else if(i<48){F=B^C^D;g=(3*i+5)%16}else{F=C^(B|~D);g=(7*i)%16}
+      F=(F+A+k[i]+w[o+g])|0;A=D;D=C;C=B;const sh=r[(i>>4)*4+(i%4)];B=(B+((F<<sh)|(F>>>(32-sh))))|0}
+    a0=(a0+A)|0;b0=(b0+B)|0;c0=(c0+C)|0;d0=(d0+D)|0}
+  return[a0,b0,c0,d0].map(v=>{let h='';for(let i=0;i<4;i++)h+=((v>>>(i*8))&255).toString(16).padStart(2,'0');return h}).join('');
+}
+const ND={url:'',user:'',pass:''};
+try{Object.assign(ND,JSON.parse(localStorage.getItem('dd-nd')||'{}'))}catch(e){}
+function ndUrl(method,p){
+  const salt=Math.random().toString(36).slice(2,10),q=new URLSearchParams({u:ND.user,t:md5(ND.pass+salt),s:salt,v:'1.16.1',c:'DualDeck',f:'json',...p});
+  return ND.url.replace(/\/+$/,'')+'/rest/'+method+'.view?'+q;
+}
+async function ndGet(method,p){
+  if(!ND.url||!ND.user)throw new Error('Navidrome não configurado no Player (⚙ CONTA)');
+  const r=await fetch(ndUrl(method,p||{}));if(!r.ok)throw new Error('Servidor respondeu HTTP '+r.status);
+  const j=(await r.json())['subsonic-response'];if(!j||j.status!=='ok')throw new Error(j&&j.error?j.error.message:'Resposta inválida do servidor');return j;
+}
+const ndWait={};let ndId=0;
+function ndq(method,p){
+  if(role!=='remote')return ndGet(method,p);
+  return new Promise((res,rej)=>{const id=++ndId;ndWait[id]={res,rej};send({t:'ndreq',id,method,p});setTimeout(()=>{if(ndWait[id]){delete ndWait[id];rej(new Error('Sem resposta do Player'))}},20000)});
+}
+function ndRx(m){const w=ndWait[m.id];if(!w)return;delete ndWait[m.id];m.err?w.rej(new Error(m.err)):w.res(m.j)}
+async function ndServe(cn,m){let o;try{o={j:await ndGet(m.method,m.p)}}catch(e){o={err:String(e.message||e)}}if(cn.open)cn.send({t:'ndres',id:m.id,...o})}
+/* arquivo da música: cache do navegador (funciona offline depois da 1ª vez) ou download do servidor */
+async function ndFile(x){
+  const key='/nd/'+x.nd,c=window.caches?await caches.open('dd-nd'):null;let blob=null;
+  if(c){const r=await c.match(key);if(r)blob=await r.blob()}
+  if(!blob){
+    toast('Baixando do Navidrome…','cloud_download');
+    const res=await fetch(ndUrl('stream',{id:x.nd,format:'raw'}));if(!res.ok)throw new Error('HTTP '+res.status);blob=await res.blob();
+    if(c){try{await c.put(key,new Response(blob.slice(),{headers:{'content-type':blob.type||'audio/mpeg'}}));const ks=await c.keys();if(ks.length>60)await c.delete(ks[0])}catch(e){}}
+  }
+  return new File([blob],x.name,{type:blob.type||'audio/mpeg'});
+}
+/* biblioteca: pasta virtual no Player (o controle recebe pela sincronização normal) */
+function ndOpen(m){
+  let f=lib.folders.findIndex(x=>x.nk===m.key);
+  if(f<0){
+    const nm=String(m.name||'Streaming').replace(/\s*\/\s*/g,' - ');
+    files.push(m.songs.map(s=>({nd:s.id,name:((s.artist?s.artist+' - ':'')+s.title).replace(/[\\/]/g,'-')+'.'+(s.suffix||'mp3'),size:s.size||0})));
+    lib.folders.push({n:'☁ Navidrome / '+nm,t:m.songs.map(s=>({a:s.artist||'',t:s.title||'?'})),nk:m.key});f=lib.folders.length-1;
+  }
+  broadcast({t:'lib',lib});lastKey='';sync();qsync();renderAll();
+  if(m.play>=0){viewF=f;renderAll();playTrack(f,m.play)}
+}
+function ndClear(){
+  const used=new Set([S.f,deckState.A.f,deckState.B.f,viewF,...queue.map(q=>q.f)]);
+  let n=lib.folders.length;while(n>0&&lib.folders[n-1].nk)n--;
+  for(let f=n;f<lib.folders.length;f++)if(used.has(f)){toast('Há música do streaming em uso. Pare-a antes de limpar.','error');return}
+  lib.folders.length=n;files.length=n;broadcast({t:'lib',lib});lastKey='';sync();qsync();renderAll();toast('Streaming removido da biblioteca','delete');
+}
+/* ---- tela de navegação ---- */
+const NDV={stack:[],cur:null,rows:[]};
+const ndShowEl=(el,on)=>{el.style.display=on?(el.dataset.d||'flex'):'none'};
+const ndSongs=a=>(a||[]).map(s=>({id:s.id,title:s.title||'?',artist:s.artist||'',suffix:s.suffix||'mp3',size:s.size||0,dur:s.duration||0}));
+const ndAlbum=a=>({k:'album',id:a.id,name:a.name||a.title||'?',sub:(a.artist||'')+(a.songCount?' · '+a.songCount+' músicas':'')});
+const ndH=name=>({k:'h',name});
+function ndRender(){
+  const v=NDV.cur,rows=[];NDV.rows=rows;
+  (v.items||[]).forEach(it=>rows.push(it));(v.songs||[]).forEach((s,i)=>rows.push({k:'song',i,s}));
+  $('nd-title').textContent=v.title||'';ndShowEl($('nd-back'),NDV.stack.length>0);ndShowEl($('nd-playall'),!!(v.songs&&v.songs.length));
+  const ic={album:'album',playlist:'queue_music',artist:'person',song:'music_note'};
+  $('nd-list').innerHTML=rows.length?rows.map((r,i)=>r.k==='h'?`<div class="pt-2 pb-1 font-label-xs text-label-xs text-primary uppercase tracking-wider">${esc(r.name)}</div>`:
+    `<button data-i="${i}" class="w-full text-left p-2 rounded-lg bg-surface-container-low flex items-center gap-2 active:scale-95 transition-transform"><span class="material-symbols-outlined text-[20px] text-primary flex-shrink-0">${ic[r.k]}</span><span class="flex-1 min-w-0"><span class="block font-label-sm text-label-sm truncate text-on-surface">${esc(r.k==='song'?r.s.title:r.name)}</span><span class="block font-label-xs text-label-xs text-on-surface-variant truncate">${esc(r.k==='song'?r.s.artist+(r.s.dur?' · '+Math.floor(r.s.dur/60)+':'+String(r.s.dur%60).padStart(2,'0'):''):(r.sub||''))}</span></span></button>`).join(''):'<div class="p-4 text-on-surface-variant font-label-sm text-label-sm">Nada encontrado.</div>';
+}
+async function ndGo(title,fn,reset){
+  if(reset)NDV.stack=[];else if(NDV.cur)NDV.stack.push(NDV.cur);
+  $('nd-list').innerHTML='<div class="p-4 text-on-surface-variant font-label-sm text-label-sm">Carregando…</div>';
+  try{const v=await fn();v.title=title;NDV.cur=v;ndRender()}
+  catch(e){if(!reset)NDV.cur=NDV.stack.pop()||NDV.cur;$('nd-list').innerHTML='<div class="p-4 font-label-sm text-label-sm" style="color:#ff6b6b">'+esc(String(e.message||e))+'</div>'}
+}
+const ND_CHIPS=[['random','🎲 Aleatórias'],['newest','Recentes'],['frequent','Mais ouvidas'],['starred','⭐ Favoritas'],['playlists','Playlists'],['artists','Artistas']];
+function ndChip(id,label){
+  const lst=type=>async()=>({items:((await ndq('getAlbumList2',{type,size:40})).albumList2.album||[]).map(ndAlbum)});
+  const fn={random:lst('random'),newest:lst('newest'),frequent:lst('frequent'),
+    starred:async()=>{const j=(await ndq('getStarred2')).starred2||{},al=(j.album||[]).map(ndAlbum),sg=ndSongs(j.song);return{items:[...(al.length?[ndH('Álbuns'),...al]:[]),...(sg.length?[ndH('Músicas')]:[])],songs:sg,name:'Favoritas',key:'fav'}},
+    playlists:async()=>({items:((await ndq('getPlaylists')).playlists.playlist||[]).map(p=>({k:'playlist',id:p.id,name:p.name,sub:(p.songCount||0)+' músicas'}))}),
+    artists:async()=>({items:((await ndq('getArtists')).artists.index||[]).flatMap(x=>x.artist||[]).map(a=>({k:'artist',id:a.id,name:a.name,sub:(a.albumCount||0)+' álbuns'}))})}[id];
+  ndGo(label,fn,true);
+}
+async function ndPick(r){
+  const v=NDV.cur;
+  if(r.k==='song')return ndPlay(v.songs,r.i,v.name||v.title,v.key||('v:'+v.title));
+  if(r.k==='album')return ndGo(r.name,async()=>{const a=(await ndq('getAlbum',{id:r.id})).album;return{items:[],songs:ndSongs(a.song),name:(a.artist?a.artist+' - ':'')+r.name,key:'al:'+r.id}});
+  if(r.k==='playlist')return ndGo(r.name,async()=>{const p=(await ndq('getPlaylist',{id:r.id})).playlist;return{items:[],songs:ndSongs(p.entry),name:'Playlist '+r.name,key:'pl:'+r.id+':'+(p.changed||'')}});
+  if(r.k==='artist')return ndGo(r.name,async()=>({items:((await ndq('getArtist',{id:r.id})).artist.album||[]).map(ndAlbum)}));
+}
+function ndPlay(songs,i,name,key){act({t:'ndopen',key,name,songs,play:i});ndClose()}
+function ndSearch(q){
+  if(!q.trim()){ndChip('random','🎲 Aleatórias');return}
+  ndGo('Busca: '+q,async()=>{
+    const j=(await ndq('search3',{query:q,artistCount:6,albumCount:12,songCount:40})).searchResult3||{},ar=j.artist||[],al=j.album||[],sg=ndSongs(j.song);
+    return{items:[...(ar.length?[ndH('Artistas'),...ar.map(a=>({k:'artist',id:a.id,name:a.name,sub:(a.albumCount||0)+' álbuns'}))]:[]),...(al.length?[ndH('Álbuns'),...al.map(ndAlbum)]:[]),...(sg.length?[ndH('Músicas')]:[])],songs:sg,name:'Busca '+q,key:'q:'+q};
+  },true);
+}
+function ndMsg(t){$('nd-msg').textContent=t}
+function ndOpenModal(){
+  ndShowEl($('nd-modal'),true);
+  $('nd-chips').innerHTML=ND_CHIPS.map(([id,l])=>`<button data-c="${id}" class="mix-btn flex-shrink-0">${l}</button>`).join('');
+  $('nd-url').value=ND.url;$('nd-user').value=ND.user;$('nd-pass').value=ND.pass;
+  const pl=role!=='remote';['nd-url','nd-user','nd-pass','nd-save'].forEach(i=>$(i).disabled=!pl);
+  ndMsg(pl?'As credenciais ficam salvas só neste aparelho. O servidor precisa aceitar acesso do app (CORS) e usar https se o app estiver em https.':'Configure a conta no aparelho Player. Aqui você navega pelo Player.');
+  const need=pl&&!ND.url;ndShowEl($('nd-cfgbox'),need);if(!need)ndChip('random','🎲 Aleatórias');
+}
+function ndClose(){ndShowEl($('nd-modal'),false)}
+async function ndSave(){
+  ND.url=$('nd-url').value.trim();if(ND.url&&!/^https?:\/\//i.test(ND.url))ND.url='https://'+ND.url;ND.user=$('nd-user').value.trim();ND.pass=$('nd-pass').value;
+  ndMsg('Testando conexão…');
+  try{await ndGet('ping');localStorage.setItem('dd-nd',JSON.stringify(ND));ndMsg('Conectado ✓');$('nd-status').textContent='Conectado: '+new URL(ND.url).host;ndShowEl($('nd-cfgbox'),false);ndChip('random','🎲 Aleatórias')}
+  catch(e){ndMsg('Falhou: '+(e.message==='Failed to fetch'?'não foi possível acessar o servidor (endereço, https ou CORS)':e.message))}
+}
+$('nd-open').onclick=ndOpenModal;$('nd-x').onclick=ndClose;
+$('nd-cfg').onclick=()=>{const b=$('nd-cfgbox');ndShowEl(b,b.style.display==='none')};
+$('nd-save').onclick=ndSave;
+$('nd-scan').onclick=async()=>{try{await ndq('startScan');ndMsg('Escaneamento do servidor iniciado.')}catch(e){ndMsg(e.message)}};
+$('nd-clr').onclick=()=>role==='remote'?toast('Limpe a biblioteca pelo Player','info'):ndClear();
+$('nd-back').onclick=()=>{if(NDV.stack.length){NDV.cur=NDV.stack.pop();ndRender()}};
+$('nd-playall').onclick=()=>{const v=NDV.cur;if(v&&v.songs&&v.songs.length)ndPlay(v.songs,0,v.name||v.title,v.key||('v:'+v.title))};
+$('nd-chips').onclick=e=>{const b=e.target.closest('[data-c]');if(b)ndChip(b.dataset.c,b.textContent)};
+$('nd-list').onclick=e=>{const b=e.target.closest('[data-i]');if(b)ndPick(NDV.rows[+b.dataset.i])};
+let ndT=0;$('nd-q').oninput=e=>{clearTimeout(ndT);const q=e.target.value;ndT=setTimeout(()=>ndSearch(q),450)};
 
 /*DJ-PURE-START*/
 function buildBands(chs,sr,bps,len){
