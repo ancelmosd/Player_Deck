@@ -827,7 +827,7 @@ body.has-mini #v-rmx{padding-bottom:9.5rem}
 
 <!-- ============ MODAL: MIDI ============ -->
 <div id="nd-modal" class="fixed inset-0 z-50 bg-surface-container-lowest" style="display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px)">
-  <div class="flex items-center justify-between px-margin h-14 flex-shrink-0"><div class="font-headline-sm text-headline-sm">☁ Navidrome</div><div class="flex gap-2"><button id="nd-cfg" class="mix-btn">⚙ CONTA</button><button id="nd-x" class="mix-btn">FECHAR</button></div></div>
+  <div class="flex items-center justify-between px-margin h-14 flex-shrink-0"><div class="font-headline-sm text-headline-sm">☁ Streaming</div><div class="flex gap-2"><select id="nd-src" class="mix-btn"><option value="nv">Navidrome</option><option value="my">Meu servidor</option></select><button id="nd-cfg" class="mix-btn">⚙ CONTA</button><button id="nd-x" class="mix-btn">FECHAR</button></div></div>
   <div id="nd-cfgbox" class="px-margin pb-3 flex-col gap-2" style="display:none">
     <input id="nd-url" type="url" placeholder="Endereço do servidor (ex.: https://musica.meudominio.com)" class="w-full h-10 px-3 rounded-lg bg-surface-container-high text-on-surface font-label-md outline-none">
     <div class="flex gap-2"><input id="nd-user" type="text" autocomplete="username" placeholder="Usuário" class="flex-1 min-w-0 h-10 px-3 rounded-lg bg-surface-container-high text-on-surface font-label-md outline-none"><input id="nd-pass" type="password" autocomplete="current-password" placeholder="Senha" class="flex-1 min-w-0 h-10 px-3 rounded-lg bg-surface-container-high text-on-surface font-label-md outline-none"></div>
@@ -1404,6 +1404,7 @@ function exec(m){
     case 'lamp':lampSet(m.n,m.on,true);break;
     case 'remix':remixCmd(m.m);break;
     case 'ndopen':ndOpen(m);break;
+    case 'ndall':ndImportAll();break;
     case 'bkexp':broadcast({t:'bkdata',json:bkDump()});break;
     case 'bkimp':bkLoad(m.json);break;
     case 'eq':{const k=m.deck||'A';EQS[k]={...EQS[k],...m.eq,comp:{...CD,...EQS[k].comp,...m.eq.comp}};if(k===eqSel)eq=EQS[k];applyEq();persistEqFor(k);if(k===eqSel)renderEq();if(role==='player')broadcast({t:'eq',eq:EQS[k],deck:k});break}
@@ -2792,10 +2793,19 @@ function md5(s){
   return[a0,b0,c0,d0].map(v=>{let h='';for(let i=0;i<4;i++)h+=((v>>>(i*8))&255).toString(16).padStart(2,'0');return h}).join('');
 }
 const ND={url:'',user:'',pass:''};
-try{Object.assign(ND,JSON.parse(localStorage.getItem('dd-nd')||'{}'))}catch(e){}
+const ndKey=s=>s==='my'?'dd-nd-my':'dd-nd';
+function ndConta(s){
+  let c={url:'',user:'',pass:''};try{Object.assign(c,JSON.parse(localStorage.getItem(ndKey(s))||'{}'))}catch(e){}
+  if(s==='my'&&!c.url&&location.pathname.startsWith('/dualdeck')){c.url=location.origin;c.user=c.user||'dualdeck'}
+  return c;
+}
+const ndMy=id=>String(id).startsWith('my-');
+let ndSrc='nv';try{ndSrc=localStorage.getItem('dd-nd-src')||'nv'}catch(e){}
+Object.assign(ND,ndConta(ndSrc));
 function ndUrl(method,p){
-  const salt=Math.random().toString(36).slice(2,10),q=new URLSearchParams({u:ND.user,t:md5(ND.pass+salt),s:salt,v:'1.16.1',c:'DualDeck',f:'json',...p});
-  return ND.url.replace(/\/+$/,'')+'/rest/'+method+'.view?'+q;
+  const id=p&&p.id,src=id?(ndMy(id)?'my':'nv'):ndSrc,C=src===ndSrc?ND:ndConta(src);
+  const salt=Math.random().toString(36).slice(2,10),q=new URLSearchParams({u:C.user,t:md5(C.pass+salt),s:salt,v:'1.16.1',c:'DualDeck',f:'json',...p});
+  return C.url.replace(/\/+$/,'')+'/rest/'+method+'.view?'+q;
 }
 async function ndGet(method,p){
   if(!ND.url||!ND.user)throw new Error('Navidrome não configurado no Player (⚙ CONTA)');
@@ -2826,7 +2836,7 @@ function ndOpen(m){
   if(f<0){
     const nm=String(m.name||'Streaming').replace(/\s*\/\s*/g,' - ');
     files.push(m.songs.map(s=>({nd:s.id,name:((s.artist?s.artist+' - ':'')+s.title).replace(/[\\/]/g,'-')+'.'+(s.suffix||'mp3'),size:s.size||0})));
-    lib.folders.push({n:'☁ Navidrome / '+nm,t:m.songs.map(s=>({a:s.artist||'',t:s.title||'?'})),nk:m.key});f=lib.folders.length-1;
+    lib.folders.push({n:(ndMy(m.songs[0].id)?'☁ Meu servidor / ':'☁ Navidrome / ')+nm,t:m.songs.map(s=>({a:s.artist||'',t:s.title||'?'})),nk:m.key});f=lib.folders.length-1;
   }
   broadcast({t:'lib',lib});lastKey='';sync();qsync();renderAll();
   if(m.play>=0){viewF=f;renderAll();playTrack(f,m.play)}
@@ -2873,7 +2883,7 @@ async function ndPick(r){
   if(r.k==='playlist')return ndGo(r.name,async()=>{const p=(await ndq('getPlaylist',{id:r.id})).playlist;return{items:[],songs:ndSongs(p.entry),name:'Playlist '+r.name,key:'pl:'+r.id+':'+(p.changed||'')}});
   if(r.k==='artist')return ndGo(r.name,async()=>({items:((await ndq('getArtist',{id:r.id})).artist.album||[]).map(ndAlbum)}));
 }
-function ndPlay(songs,i,name,key){act({t:'ndopen',key,name,songs,play:i});ndClose()}
+function ndPlay(songs,i,name,key){act({t:'ndopen',key:(ndMy(songs[0].id)?'my:':'')+key,name,songs,play:i});ndClose()}
 function ndSearch(q){
   if(!q.trim()){ndChip('random','🎲 Aleatórias');return}
   ndGo('Busca: '+q,async()=>{
@@ -2886,17 +2896,43 @@ function ndOpenModal(){
   ndShowEl($('nd-modal'),true);
   $('nd-chips').innerHTML=ND_CHIPS.map(([id,l])=>`<button data-c="${id}" class="mix-btn flex-shrink-0">${l}</button>`).join('');
   $('nd-url').value=ND.url;$('nd-user').value=ND.user;$('nd-pass').value=ND.pass;
-  const pl=role!=='remote';['nd-url','nd-user','nd-pass','nd-save'].forEach(i=>$(i).disabled=!pl);
+  const pl=role!=='remote';['nd-src','nd-url','nd-user','nd-pass','nd-save'].forEach(i=>$(i).disabled=!pl);
   ndMsg(pl?'As credenciais ficam salvas só neste aparelho. O servidor precisa aceitar acesso do app (CORS) e usar https se o app estiver em https.':'Configure a conta no aparelho Player. Aqui você navega pelo Player.');
   const need=pl&&!ND.url;ndShowEl($('nd-cfgbox'),need);if(!need)ndChip('random','🎲 Aleatórias');
 }
-function ndClose(){ndShowEl($('nd-modal'),false)}
+function ndClose(){ndShowEl($('nd-modal'),false);act({t:'ndall'})}
+/* importa todas as pastas do Meu servidor para a árvore da biblioteca */
+let ndBusy=false;
+async function ndImportAll(){
+  if(ndBusy||ndSrc!=='my'||!ND.url||!ND.pass)return;ndBusy=true;
+  try{
+    const als=((await ndGet('getAlbumList2',{type:'alphabeticalByName',size:500})).albumList2.album||[]);
+    let novas=0;
+    for(const al of als){
+      const key='my:al:'+al.id,nome='☁ Meu servidor / '+al.name.split('/').join(' / ');
+      const old=lib.folders.find(x=>x.nk===key);if(old){old.n=nome;continue}
+      const songs=ndSongs((await ndGet('getAlbum',{id:al.id})).album.song);if(!songs.length)continue;
+      if(lib.folders.some(x=>x.nk===key))continue;
+      files.push(songs.map(x=>({nd:x.id,name:((x.artist?x.artist+' - ':'')+x.title).replace(/[\\/]/g,'-')+'.'+x.suffix,size:x.size})));
+      lib.folders.push({n:nome,t:songs.map(x=>({a:x.artist,t:x.title})),nk:key});novas++;
+    }
+    broadcast({t:'lib',lib});lastKey='';sync();qsync();renderAll();
+    if(novas)toast(novas+' pastas importadas','folder');
+  }catch(e){toast('Não foi possível importar as pastas: '+e.message,'error')}
+  finally{ndBusy=false}
+}
 async function ndSave(){
   ND.url=$('nd-url').value.trim();if(ND.url&&!/^https?:\/\//i.test(ND.url))ND.url='https://'+ND.url;ND.user=$('nd-user').value.trim();ND.pass=$('nd-pass').value;
   ndMsg('Testando conexão…');
-  try{await ndGet('ping');localStorage.setItem('dd-nd',JSON.stringify(ND));ndMsg('Conectado ✓');$('nd-status').textContent='Conectado: '+new URL(ND.url).host;ndShowEl($('nd-cfgbox'),false);ndChip('random','🎲 Aleatórias')}
+  try{await ndGet('ping');localStorage.setItem(ndKey(ndSrc),JSON.stringify(ND));ndMsg('Conectado ✓');$('nd-status').textContent='Conectado: '+new URL(ND.url).host;ndShowEl($('nd-cfgbox'),false);ndChip('random','🎲 Aleatórias')}
   catch(e){ndMsg('Falhou: '+(e.message==='Failed to fetch'?'não foi possível acessar o servidor (endereço, https ou CORS)':e.message))}
 }
+$('nd-src').value=ndSrc;
+$('nd-src').onchange=e=>{
+  ndSrc=e.target.value;try{localStorage.setItem('dd-nd-src',ndSrc)}catch(x){}
+  Object.assign(ND,ndConta(ndSrc));NDV.stack=[];NDV.cur=null;$('nd-list').innerHTML='';
+  ndOpenModal();if(!ND.pass)ndShowEl($('nd-cfgbox'),true);
+};
 $('nd-open').onclick=ndOpenModal;$('nd-x').onclick=ndClose;
 $('nd-cfg').onclick=()=>{const b=$('nd-cfgbox');ndShowEl(b,b.style.display==='none')};
 $('nd-save').onclick=ndSave;
